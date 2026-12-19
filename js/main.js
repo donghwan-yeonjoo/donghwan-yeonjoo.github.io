@@ -99,21 +99,23 @@
       if (!base) return;
       const total = sec.offsetHeight - base.vh;
       const p = clamp(-sec.getBoundingClientRect().top / total);
-      const p1 = ease(clamp(p / 0.4));              // 편지지가 봉투에서 올라옴
-      const p2 = ease(clamp((p - 0.38) / 0.52));      // 편지지가 커지며 화면을 채움
+      const p1 = ease(clamp(p / 0.34));              // 편지지가 봉투에서 올라옴
+      const p2 = ease(clamp((p - 0.3) / 0.42));      // 편지지가 커지며 화면을 채움
       const lift = base.envH * 0.78 * p1;
-      const S = Math.max(base.vw / base.w, base.vh / base.h) * 1.2;
+      const S = Math.max(base.vw / base.w, base.vh / base.h) * 1.4;
       const s = 1 + (S - 1) * p2;
       const dx = (base.vw / 2 - base.cx) * p2;
       const dy = (base.vh / 2 - (base.cy - lift)) * p2;
-      card.style.transform = `translate(${dx}px, ${dy - lift}px) scale(${s})`;
+      card.style.transform = `translate(${dx}px, ${dy - lift - p2 * 120}px) scale(${s})`;
       card.classList.toggle('front', p1 > 0.98);
       cin.style.opacity = String(1 - clamp(p2 * 1.8));
-      card.style.setProperty('--cardShadow', String(1 - p2));
+      card.style.setProperty('--cardFill', String(clamp((p2 - 0.12) * 3.2)));
+      card.style.opacity = String(1 - clamp((p - 0.68) / 0.22));
       envEl.style.setProperty('--envFade', String(1 - clamp(p2 * 1.6)));
       envEl.style.setProperty('--envDrop', (p2 * 120) + 'px');
-      sec.style.setProperty('--bgMix', String(p2));
-      cue.style.opacity = String(1 - clamp(p * 6));
+      sec.style.setProperty('--bgMix', String(clamp((p - 0.68) / 0.22)));
+      cue.style.visibility = p > 0.06 ? 'hidden' : '';
+      sec.classList.toggle('live', p < 0.9);
     }
     const onScroll = () => update();
     addEventListener('scroll', onScroll, { passive: true });

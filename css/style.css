@@ -35,7 +35,7 @@ input, textarea { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); font-size-adjust: .5; font-weight: 500; }
 
 /* 종이 질감 */
-.paper, .wrap, .sheet, .ienv-card {
+.paper, .wrap, .sheet {
   background-color: var(--paper);
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .42  0 0 0 0 .36  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
@@ -348,22 +348,62 @@ input, textarea { font: inherit; color: inherit; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 /* ================= 봉투 인트로 ================= */
-.intro { position: relative; height: 210vh; height: 210svh; }
+.intro { position: relative; z-index: 5; height: 185vh; height: 185svh; margin-bottom: -100vh; margin-bottom: -100svh; pointer-events: none; }
+.intro.live { pointer-events: auto; }
 .intro-pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.intro-bg { position: absolute; inset: 0; background: #E7E6DE; opacity: calc(1 - var(--bgMix, 0)); }
-.ienv { --W: min(76vw, 320px); position: absolute; left: 50%; top: 60%; width: var(--W); height: calc(var(--W) * .66); transform: translate(-50%, calc(-50% + var(--envDrop, 0px))); }
-.ienv > span, .ienv-info { opacity: var(--envFade, 1); }
-.ienv-back { position: absolute; inset: 0; background: #DCDCD2; border-radius: 2px; box-shadow: 0 18px 40px -22px rgba(0,0,0,.45); }
-.ienv-back::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 30%; background: linear-gradient(#2b2833, #3d3946); clip-path: polygon(0 0, 100% 0, 100% 60%, 0 60%); }
-.ienv-flap { position: absolute; left: 0; right: 0; bottom: 100%; height: 62%; background: #E4E2D2; clip-path: polygon(0 100%, 6% 22%, 50% 0, 94% 22%, 100% 100%); filter: drop-shadow(0 -1px 0 rgba(0,0,0,.06)); }
-.ienv-card { position: absolute; left: 7%; width: 86%; top: -50%; height: 128%; z-index: 2; background-color: var(--paper); box-shadow: 0 2px 10px rgba(0,0,0,calc(.12 * var(--cardShadow, 1))); transform-origin: 50% 50%; will-change: transform; }
+.intro-bg { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 42%, #EFEEE7 0%, #E6E5DD 55%, #D9D8CF 100%); opacity: calc(1 - var(--bgMix, 0)); }
+.ienv { --W: min(80vw, 340px); position: absolute; left: 50%; top: 61%; width: var(--W); height: calc(var(--W) * .78); transform: translate(-50%, calc(-50% + var(--envDrop, 0px))); }
+.ienv > img, .ienv-info { opacity: var(--envFade, 1); }
+.ienv img { display: block; position: absolute; height: auto; max-width: none; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.ienv-back { left: -6.667%; width: 113.333%; top: -72.65%; z-index: 1; }
+.ienv-front { left: -6.667%; width: 113.333%; top: -8.547%; z-index: 3; }
+.ienv-card { position: absolute; left: 5.5%; width: 89%; top: -34.615%; height: 117.95%; z-index: 2; transform-origin: 50% 50%; will-change: transform; }
 .ienv-card.front { z-index: 4; }
-.ienv-card-in { padding: 13% 10% 0; text-align: center; }
-.ienv-hand { font-family: 'Nanum Pen Script', cursive; font-size: calc(var(--W) * .17); line-height: .95; color: #161616; letter-spacing: .02em; }
-.ienv-names { font-size: calc(var(--W) * .042); letter-spacing: .1em; line-height: 1.6; margin-top: 12%; color: #1d1d1d; }
-.ienv-front { position: absolute; inset: 0; z-index: 3; background: #D9DAD3; clip-path: polygon(0 16%, 50% 56%, 100% 16%, 100% 100%, 0 100%); box-shadow: inset 0 0 0 1px rgba(0,0,0,.04); }
-.ienv-front::after { content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.18), rgba(0,0,0,.05)); }
-.ienv-info { position: absolute; left: 0; right: 0; top: 60%; z-index: 3; text-align: center; font-size: calc(var(--W) * .038); line-height: 1.45; color: #1d1d1d; display: flex; flex-direction: column; gap: .7em; }
+.ienv .ienv-card-img { left: -4.494%; width: 108.989%; top: -4.348%; }
+.ienv-card-fill { position: absolute; inset: 0; background: #FCF5E3; opacity: var(--cardFill, 0); }
+.ienv-card-in { position: relative; padding: 9% 9% 0; text-align: center; }
+.ienv-hand { font-family: 'Nanum Pen Script', cursive; font-size: calc(var(--W) * .165); line-height: .92; color: #1a1a1a; letter-spacing: .02em; transform: rotate(-1.5deg); }
+.ienv-names { font-size: calc(var(--W) * .04); letter-spacing: .12em; line-height: 1.65; margin-top: 6%; color: #222; }
+.ienv-info { position: absolute; left: 0; right: 0; top: 63%; z-index: 3; text-align: center; font-size: calc(var(--W) * .036); line-height: 1.45; color: #2a2c2b; display: flex; flex-direction: column; gap: .8em; }
 .ienv-to { font-family: 'Nanum Pen Script', cursive; font-size: calc(var(--W) * .075); margin-top: 6%; color: #2a2a2a; }
 .intro-cue { position: absolute; left: 0; right: 0; bottom: 28px; text-align: center; font-size: 11px; letter-spacing: .3em; color: var(--muted); animation: blink 1.8s infinite; }
 @media (min-width: 480px) { body { padding: 0; } }
+
+/* ================= 고급스럽게 다듬기 ================= */
+:root { --blue: #8A7556; --pink: #EFE6D2; }
+.reveal { transform: translateY(22px); filter: blur(5px); transition: opacity 1.4s cubic-bezier(.16,1,.3,1), transform 1.4s cubic-bezier(.16,1,.3,1), filter 1.2s cubic-bezier(.16,1,.3,1); transition-delay: var(--d, 0s); }
+.reveal.in { filter: none; }
+.hero-photo, .cp-photo .ph { overflow: hidden; }
+.hero-photo img, .cp-photo .ph img { transform: scale(1.07); transition: transform 3.2s cubic-bezier(.16,1,.3,1); }
+.reveal.in .hero-photo img, .reveal.in .cp-photo .ph img, .reveal.in.cp .ph img { transform: none; }
+.sec { position: relative; }
+.sec + .sec { border-top: 0; }
+.sec + .sec::before { content: ''; position: absolute; top: 0; left: 50%; width: 1px; height: 46px; background: linear-gradient(rgba(20,20,20,.28), rgba(20,20,20,0)); }
+.sec-head .mono { font-style: italic; letter-spacing: .14em; }
+
+/* 카운트다운: 박스 없이 숫자만 */
+.countdown { gap: 0; margin-top: 40px; }
+.countdown div { width: 68px; padding: 2px 0; background: none; position: relative; }
+.countdown div + div::before { content: ''; position: absolute; left: 0; top: 18%; height: 56%; width: 1px; background: var(--line); }
+.countdown b { font-family: var(--en); font-size: 28px; font-weight: 400; }
+.countdown span { font-size: 8.5px; letter-spacing: .26em; margin-top: 2px; }
+
+/* 지도 버튼 점: 단색 */
+.dot.naver, .dot.kakao, .dot.tmap { background: var(--blue); opacity: .75; width: 5px; height: 5px; }
+
+/* 방명록: 종이 메모장 느낌 */
+.chat { border-radius: 0; background: transparent; box-shadow: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.chat-top { justify-content: center; background: none; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 12px; font-weight: 400; letter-spacing: .12em; }
+.chat-count { font-family: var(--en); font-style: italic; }
+.chat-body { gap: 0; padding: 4px 2px 10px; height: auto; min-height: 160px; max-height: 420px; }
+.chat-day { background: none; color: var(--muted); font-family: var(--en); font-style: italic; font-size: 12px; padding: 10px 0 6px; margin: 0; }
+.msg, .msg.me { display: block; max-width: none; align-self: stretch; padding: 16px 2px 15px; border-bottom: 1px dashed rgba(20,20,20,.16); }
+.msg .av { display: none; }
+.msg .nm, .msg.me .nm { display: block; font-family: 'Special Elite', 'Courier New', monospace; font-size: 11.5px; letter-spacing: .06em; color: var(--ink); margin-bottom: 6px; }
+.msg .row, .msg.me .row { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.msg .bb, .msg.me .bb { background: none; padding: 0; border-radius: 0; font-size: 14px; line-height: 1.65; color: rgba(20,20,20,.82); }
+.msg .tm { font-family: var(--en); font-style: italic; font-size: 11px; color: rgba(20,20,20,.42); }
+.chat-input { background: none; padding: 12px 0 14px; gap: 10px; align-items: center; }
+.chat-input input { background: none; border-radius: 0; border-bottom: 1px solid var(--line); padding: 10px 2px; }
+.chat-input input:focus { border-bottom-color: var(--ink); }
+.chat-input button { border-radius: 0; background: var(--ink); color: var(--paper); height: 38px; padding: 0 16px; letter-spacing: .08em; }
