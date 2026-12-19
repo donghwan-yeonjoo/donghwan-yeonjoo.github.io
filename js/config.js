@@ -68,7 +68,10 @@ window.WEDDING = {
     { src: "images/polaroid-05.jpg", caption: "2025.12 · proposal" },
     { src: "images/polaroid-06.jpg", caption: "2027.05 · wedding" }
   ],
+  // 갤러리 (OUR MOMENTS 사진도 여기에 함께 담았어요)
   gallery: [
+    "images/polaroid-01.jpg", "images/polaroid-02.jpg", "images/polaroid-03.jpg",
+    "images/polaroid-04.jpg", "images/polaroid-05.jpg", "images/polaroid-06.jpg",
     "images/gallery-01.jpg", "images/gallery-02.jpg", "images/gallery-03.jpg",
     "images/gallery-04.jpg", "images/gallery-05.jpg", "images/gallery-06.jpg",
     "images/gallery-07.jpg", "images/gallery-08.jpg", "images/gallery-09.jpg"

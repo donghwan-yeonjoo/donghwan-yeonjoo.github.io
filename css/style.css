@@ -1,6 +1,6 @@
 /* ================= 기본 ================= */
 :root {
-  --paper: #F8F6F1;
+  --paper: #FFF8E7; /* 코스믹 라떼 */
   --ink: #141414;
   --blue: #6F8796;
   --pink: #EEE1E0;
@@ -18,7 +18,7 @@ body {
   font-family: var(--kr);
   font-weight: 400;
   color: var(--ink);
-  background: #E9E6DF;
+  background: #F2E9D3;
   line-height: 1.7;
   letter-spacing: -.01em;
   -webkit-font-smoothing: antialiased;

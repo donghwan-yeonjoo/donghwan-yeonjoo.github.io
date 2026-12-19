@@ -107,6 +107,7 @@
   /* ---------- 폴라로이드 덱 ---------- */
   (function deck() {
     const box = $('#deck');
+    if (!box) return;
     const list = C.polaroids;
     const n = list.length;
     const tilt = [-3, 2.5, -1.5, 3.5, -2.5, 1.5];
