@@ -407,3 +407,5 @@ input, textarea { font: inherit; color: inherit; }
 .chat-input input { background: none; border-radius: 0; border-bottom: 1px solid var(--line); padding: 10px 2px; }
 .chat-input input:focus { border-bottom-color: var(--ink); }
 .chat-input button { border-radius: 0; background: var(--ink); color: var(--paper); height: 38px; padding: 0 16px; letter-spacing: .08em; }
+/* 지도: 차분한 톤 */
+#map.ready { filter: grayscale(.55) sepia(.12) contrast(.96); }

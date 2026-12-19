@@ -336,14 +336,22 @@
     // 카카오맵
     if (C.kakaoJsKey) {
       const s = document.createElement('script');
-      s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(C.kakaoJsKey)}&autoload=false`;
+      s.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(C.kakaoJsKey)}&libraries=services&autoload=false`;
       s.onload = () => kakao.maps.load(() => {
-        const box = $('#map'); box.innerHTML = '';
+        const box = $('#map'); box.innerHTML = ''; box.classList.add('ready');
         const pos = new kakao.maps.LatLng(v.lat, v.lng);
         const map = new kakao.maps.Map(box, { center: pos, level: 4 });
         map.setZoomable(false);
-        new kakao.maps.Marker({ position: pos, map });
+        const marker = new kakao.maps.Marker({ position: pos, map });
         map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+        // 주소로 정확한 위치를 찾아 핀을 옮김
+        try {
+          new kakao.maps.services.Geocoder().addressSearch(v.address.replace(/\s*\(.*\)\s*$/, ''), (res, st) => {
+            if (st !== kakao.maps.services.Status.OK || !res[0]) return;
+            const p = new kakao.maps.LatLng(+res[0].y, +res[0].x);
+            marker.setPosition(p); map.setCenter(p);
+          });
+        } catch (e) {}
       });
       document.head.appendChild(s);
     }
