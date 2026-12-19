@@ -266,8 +266,13 @@
 
   var gallery = (function () {
     const grid = $('#edGrid');
+    // 배치: 위 5장(엇갈림) → 한 칸 띄움 → 3×3 9장 → 한 칸 띄움 → 나머지 3장씩
+    const firstCols = [3, 4, 2, 3, 4];
+    const gap = () => { const g = el('div', 'ed-gap'); g.setAttribute('aria-hidden', 'true'); grid.appendChild(g); };
     C.gallery.forEach((src, i) => {
-      const b = el('button', 'ed ed-' + (i % 7));
+      if (i === 5 || i === 14) gap();
+      const b = el('button', 'ed');
+      b.style.gridColumn = i < 5 ? firstCols[i] : 2 + ((i - 5) % 9) % 3;
       const im = el('img'); im.src = src; im.alt = `갤러리 ${i + 1}`;
       if (i > 3) im.loading = 'lazy';
       b.append(im);
