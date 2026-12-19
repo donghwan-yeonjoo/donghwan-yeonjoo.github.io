@@ -78,29 +78,49 @@
   }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
   const observeReveal = () => $$('.reveal:not(.in)').forEach(n => io.observe(n));
 
-  /* ---------- 봉투 화면 (?to=이름) ---------- */
+  /* ---------- 봉투 인트로 (스크롤로 편지지 꺼내기) ---------- */
   const to = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 20);
-  if (to) {
-    const env = $('#envelope');
-    env.hidden = false;
-    document.body.classList.add('lock');
-    $('#envName').textContent = to;
-    $('#envBtn').addEventListener('click', () => {
-      const b = $('#envBtn');
-      if (b.classList.contains('open')) return;
-      b.classList.add('open');
-      setTimeout(() => {
-        env.classList.add('gone');
-        document.body.classList.remove('lock');
-        window.scrollTo(0, 0);
-        observeReveal();
-        scheduleRsvp();
-        setTimeout(() => env.remove(), 1000);
-      }, 2000);
-    }, { once: false });
-  } else {
-    observeReveal();
-  }
+  if (to) { const t = $('#ienvTo'); t.hidden = false; t.textContent = 'To. ' + to; }
+  observeReveal();
+  (function intro() {
+    const sec = $('#intro'), card = $('#ienvCard'), cin = $('#ienvCardIn'), envEl = $('#ienv'), cue = $('#introCue');
+    if (!sec) return;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    let base = null, ticking = false;
+    function measure() {
+      card.style.transform = 'none';
+      const r = card.getBoundingClientRect(), pin = sec.firstElementChild.getBoundingClientRect();
+      base = { cx: r.left + r.width / 2 - pin.left, cy: r.top + r.height / 2 - pin.top, w: r.width, h: r.height, vw: pin.width, vh: pin.height, envH: envEl.offsetHeight };
+      update();
+    }
+    function update() {
+      ticking = false;
+      if (!base) return;
+      const total = sec.offsetHeight - base.vh;
+      const p = clamp(-sec.getBoundingClientRect().top / total);
+      const p1 = ease(clamp(p / 0.4));              // 편지지가 봉투에서 올라옴
+      const p2 = ease(clamp((p - 0.38) / 0.52));      // 편지지가 커지며 화면을 채움
+      const lift = base.envH * 0.78 * p1;
+      const S = Math.max(base.vw / base.w, base.vh / base.h) * 1.2;
+      const s = 1 + (S - 1) * p2;
+      const dx = (base.vw / 2 - base.cx) * p2;
+      const dy = (base.vh / 2 - (base.cy - lift)) * p2;
+      card.style.transform = `translate(${dx}px, ${dy - lift}px) scale(${s})`;
+      card.classList.toggle('front', p1 > 0.98);
+      cin.style.opacity = String(1 - clamp(p2 * 1.8));
+      card.style.setProperty('--cardShadow', String(1 - p2));
+      envEl.style.setProperty('--envFade', String(1 - clamp(p2 * 1.6)));
+      envEl.style.setProperty('--envDrop', (p2 * 120) + 'px');
+      sec.style.setProperty('--bgMix', String(p2));
+      cue.style.opacity = String(1 - clamp(p * 6));
+    }
+    const onScroll = () => update();
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', () => requestAnimationFrame(measure));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+  })();
 
   /* ---------- 폴라로이드 덱 ---------- */
   (function deck() {

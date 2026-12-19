@@ -16,31 +16,36 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Special+Elite&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612190959" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Special+Elite&family=Nanum+Pen+Script&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=202612191007" />
 </head>
 <body>
 
-<!-- ============ 봉투 화면 (?to=이름) ============ -->
-<div id="envelope" class="envelope-screen" hidden>
-  <div class="env-stage">
-    <p class="env-hint en">YOU ARE INVITED</p>
-    <button class="env" id="envBtn" aria-label="초대장 열기">
-      <span class="env-back"></span>
-      <span class="env-card">
-        <span class="env-card-names en">DONGHWAN &amp; YEONJOO</span>
-        <span class="env-card-date mono">2027.05.15</span>
-      </span>
-      <span class="env-front"></span>
-      <span class="env-flap"></span>
-      <span class="env-to mono">TO. <b id="envName"></b></span>
-      <span class="env-seal"></span>
-    </button>
-    <p class="env-tap mono">tap to open</p>
-  </div>
-</div>
-
 <main class="wrap" id="wrap">
+
+  <!-- 0. 봉투 인트로: 스크롤하면 편지지가 나와 화면을 채움 -->
+  <section class="intro" id="intro">
+    <div class="intro-pin">
+      <div class="intro-bg"></div>
+      <div class="ienv" id="ienv">
+        <span class="ienv-flap"></span>
+        <span class="ienv-back"></span>
+        <div class="ienv-card" id="ienvCard">
+          <div class="ienv-card-in" id="ienvCardIn">
+            <p class="ienv-hand">you're<br />invited</p>
+            <p class="ienv-names type">DONGHWAN &amp; YEONJOO<br />WEDDING</p>
+            <p class="ienv-to" id="ienvTo" hidden></p>
+          </div>
+        </div>
+        <span class="ienv-front"></span>
+        <div class="ienv-info type" id="ienvInfo">
+          <p>May 15th, 2027<br />5:00 pm</p>
+          <p>The Bailey House<br />Seoul</p>
+        </div>
+      </div>
+      <p class="intro-cue type" id="introCue">scroll</p>
+    </div>
+  </section>
 
   <!-- 1. 첫 화면 -->
   <section class="hero">
@@ -229,7 +234,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
-<script src="js/config.js?v=202612190959"></script>
-<script src="js/main.js?v=202612190959"></script>
+<script src="js/config.js?v=202612191007"></script>
+<script src="js/main.js?v=202612191007"></script>
 </body>
 </html>
