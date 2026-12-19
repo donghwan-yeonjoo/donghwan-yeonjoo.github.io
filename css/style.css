@@ -121,14 +121,19 @@ input, textarea { font: inherit; color: inherit; }
 .parents b { font-weight: 700; }
 
 /* ================= 3. 신랑·신부 ================= */
-.couple-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: left; }
-.couple-grid .ph { overflow: hidden; background: #e6e1d8; }
-.couple-grid img { width: 100%; aspect-ratio: 3/4; object-fit: cover; transition: transform 1.2s var(--ease); }
-.couple-grid figure:hover img { transform: scale(1.03); }
-.couple-grid figcaption { display: flex; flex-direction: column; margin-top: 12px; }
-.couple-grid figcaption .mono { font-size: 10px; letter-spacing: .1em; color: var(--blue); }
-.couple-grid strong { font-weight: 500; font-size: 15px; margin-top: 4px; }
-.couple-grid small { font-size: 12px; color: var(--muted); font-weight: 300; line-height: 1.6; margin-top: 2px; }
+.type { font-family: 'Special Elite', 'Courier New', monospace; }
+.couple-stack { display: flex; flex-direction: column; align-items: center; gap: 56px; }
+.cp { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.cp-photo { position: relative; width: 52%; }
+.cp .ph { overflow: hidden; background: #e6e1d8; }
+.cp img { width: 100%; aspect-ratio: 2/3; object-fit: cover; transition: transform 1.2s var(--ease); }
+.cp:hover img { transform: scale(1.03); }
+.cp-name { position: absolute; top: 18%; z-index: 2; font-size: 21px; letter-spacing: .08em; color: var(--ink); white-space: nowrap; pointer-events: none; }
+.cp-groom .cp-name { right: 76%; transform: translateX(0); margin-right: -0.2em; }
+.cp-bride .cp-name { left: 76%; top: 12%; }
+.cp figcaption { display: flex; flex-direction: column; align-items: center; margin-top: 14px; text-align: center; }
+.cp strong { font-weight: 500; font-size: 14px; }
+.cp small { font-size: 12px; color: var(--muted); font-weight: 300; line-height: 1.6; margin-top: 2px; }
 
 /* ================= 4. 폴라로이드 덱 ================= */
 .deck { position: relative; height: 380px; margin: 0 auto; width: 270px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }

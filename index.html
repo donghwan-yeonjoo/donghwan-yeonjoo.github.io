@@ -16,7 +16,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Special+Elite&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -74,19 +74,23 @@
   <!-- 3. 신랑·신부 소개 -->
   <section class="sec couple">
     <header class="sec-head reveal"><span class="mono">(01)</span><h2 class="en">GROOM &amp; BRIDE</h2></header>
-    <div class="couple-grid">
-      <figure class="reveal">
-        <div class="ph"><img id="groomPhoto" alt="신랑 사진" /></div>
+    <div class="couple-stack">
+      <figure class="cp cp-groom reveal">
+        <div class="cp-photo">
+          <span class="cp-name type" data-bind="groom.en"></span>
+          <div class="ph"><img id="groomPhoto" alt="신랑 사진" /></div>
+        </div>
         <figcaption>
-          <span class="mono">01 — GROOM</span>
           <strong>신랑 <span data-bind="groom.name"></span></strong>
           <small data-bind="groom.intro"></small>
         </figcaption>
       </figure>
-      <figure class="reveal" style="--d:.12s">
-        <div class="ph"><img id="bridePhoto" alt="신부 사진" /></div>
+      <figure class="cp cp-bride reveal" style="--d:.12s">
+        <div class="cp-photo">
+          <span class="cp-name type" data-bind="bride.en"></span>
+          <div class="ph"><img id="bridePhoto" alt="신부 사진" /></div>
+        </div>
         <figcaption>
-          <span class="mono">02 — BRIDE</span>
           <strong>신부 <span data-bind="bride.name"></span></strong>
           <small data-bind="bride.intro"></small>
         </figcaption>
