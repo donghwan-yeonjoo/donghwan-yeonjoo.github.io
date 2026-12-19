@@ -108,13 +108,13 @@ input, textarea { font: inherit; color: inherit; }
 .quote { font-size: 14px; line-height: 1.9; font-weight: 300; margin-bottom: 44px; }
 .quote cite { display: block; font-style: normal; font-size: 12px; color: var(--muted); margin-top: 14px; }
 .star { display: block; color: var(--blue); font-size: 14px; margin-bottom: 10px; }
-.greeting-title { font-size: 17px; font-weight: 500; margin-bottom: 24px; }
-.greeting-closing { margin-top: 26px; font-size: 15px; line-height: 1.8; color: rgba(20,20,20,.85); }
-.greeting-text { color: rgba(20,20,20,.85); font-size: 15px; line-height: 1.8; }
+.greeting-title { font-size: 18px; font-weight: 700; margin-bottom: 24px; color: var(--ink); -webkit-text-stroke: .4px currentColor; }
+.greeting-closing { margin-top: 26px; font-size: 15px; line-height: 1.6; color: rgba(20,20,20,.85); }
+.greeting-text { color: rgba(20,20,20,.85); font-size: 15px; line-height: 1.6; }
 .greeting-text p { min-height: 1em; }
 .parents { margin-top: 48px; display: inline-flex; flex-direction: column; gap: 6px; font-size: 15px; }
 .parents small { font-size: 13px; color: var(--muted); margin: 0 4px 0 2px; }
-.parents b { font-weight: 700; }
+.parents b { font-weight: 700; color: var(--ink); -webkit-text-stroke: .5px currentColor; }
 
 /* ================= 3. 신랑·신부 ================= */
 .type { font-family: 'Special Elite', 'Courier New', monospace; font-weight: 400; }
