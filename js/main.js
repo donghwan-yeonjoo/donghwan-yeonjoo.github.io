@@ -323,7 +323,7 @@
     $('#navTmap').addEventListener('click', e => {
       e.preventDefault();
       if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { toast('티맵은 휴대폰에서 열 수 있어요'); return; }
-      location.href = `tmap://route?goalname=${name}&goalx=${v.lng}&goaly=${v.lat}`;
+      location.href = `tmap://search?name=${name}`;
       setTimeout(() => { if (!document.hidden) toast('티맵 앱이 설치되어 있어야 해요'); }, 1500);
     });
     const dl = $('#transport');
