@@ -51,14 +51,9 @@
   $('#gParents').textContent = `${C.groom.father} · ${C.groom.mother}`;
   $('#bParents').textContent = `${C.bride.father} · ${C.bride.mother}`;
   const gt = $('#greetingText');
-  // 인사말 속 신랑·신부 이름은 굵게
-  const esc = t => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const names = [C.groom.first, C.bride.first].filter(Boolean).map(n => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const nameRe = names.length ? new RegExp('(' + names.join('|') + ')', 'g') : null;
-  const withNames = line => { const p = el('p'); p.innerHTML = line ? (nameRe ? esc(line).replace(nameRe, '<b>$1</b>') : esc(line)) : '&nbsp;'; return p; };
-  C.greeting.forEach(line => gt.appendChild(withNames(line)));
+  C.greeting.forEach(line => gt.appendChild(el('p', null, line || '\u00a0')));
   $('#greetingTitle').textContent = C.greetingTitle || '';
-  (C.greetingClosing || []).forEach(line => $('#greetingClosing').appendChild(withNames(line)));
+  (C.greetingClosing || []).forEach(line => $('#greetingClosing').appendChild(el('p', null, line)));
   $('#dateText').textContent = C.dateText;
 
   // 예식 날짜(한국 시간 기준)
