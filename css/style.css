@@ -6,9 +6,9 @@
   --pink: #EEE1E0;
   --line: rgba(20, 20, 20, .14);
   --muted: rgba(20, 20, 20, .55);
-  --kr: 'Hahmlet', 'Noto Serif KR', serif;
-  --en: 'EB Garamond', 'Hahmlet', serif;
-  --mono: 'EB Garamond', 'Hahmlet', serif;
+  --kr: 'Gowun Dodum', 'Noto Sans KR', sans-serif;
+  --en: 'EB Garamond', 'Gowun Dodum', serif;
+  --mono: 'EB Garamond', 'Gowun Dodum', serif;
   --w: 440px;
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
