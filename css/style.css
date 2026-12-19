@@ -67,7 +67,7 @@ input, textarea { font: inherit; color: inherit; }
 .sec + .sec { border-top: 1px solid var(--line); }
 .sec-head { display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 36px; }
 .sec-head .mono { font-size: 11px; color: var(--blue); letter-spacing: .1em; }
-.sec-head h2 { font-weight: 300; font-size: 22px; letter-spacing: .32em; padding-left: .32em; }
+.sec-head h2 { font-weight: 300; font-size: clamp(18px, 5.6vw, 22px); letter-spacing: .3em; padding-left: .3em; white-space: nowrap; }
 .sec-sub { font-size: 14px; color: var(--muted); font-weight: 300; margin: -12px 0 32px; }
 
 .btn {
@@ -117,14 +117,14 @@ input, textarea { font: inherit; color: inherit; }
 .parents b { font-weight: 700; }
 
 /* ================= 3. 신랑·신부 ================= */
-.type { font-family: var(--en); font-weight: 500; font-size-adjust: .5; }
+.type { font-family: 'Special Elite', 'Courier New', monospace; font-weight: 400; }
 .couple-stack { display: flex; flex-direction: column; align-items: center; gap: 56px; }
 .cp { width: 100%; display: flex; flex-direction: column; align-items: center; }
 .cp-photo { position: relative; width: 52%; }
 .cp .ph { overflow: hidden; background: #e6e1d8; }
 .cp img { width: 100%; aspect-ratio: 2/3; object-fit: cover; transition: transform 1.2s var(--ease); }
 .cp:hover img { transform: scale(1.03); }
-.cp-name { position: absolute; top: 18%; z-index: 2; font-size: 17px; letter-spacing: .04em; color: var(--ink); white-space: nowrap; pointer-events: none; }
+.cp-name { position: absolute; top: 18%; z-index: 2; font-size: 19px; letter-spacing: .06em; color: var(--ink); white-space: nowrap; pointer-events: none; }
 .cp-groom .cp-name { right: 76%; transform: translateX(0); margin-right: -0.2em; }
 .cp-bride .cp-name { left: 76%; top: 12%; }
 .cp figcaption { display: flex; flex-direction: column; align-items: center; margin-top: 14px; text-align: center; }
