@@ -191,20 +191,11 @@
 
   /* ---------- 달력 + D-day ---------- */
   (function calendar() {
-    const grid = $('#calGrid');
-    $('.cal-title').innerHTML = '';
-    $('.cal-title').append(el('span', null, String(W.y)), el('b', null, pad(W.m)), el('span', null, MON[W.m - 1]));
-    ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d, i) =>
-      grid.appendChild(el('span', 'dow' + (i === 0 ? ' sun' : i === 6 ? ' sat' : ''), d)));
-    const first = new Date(Date.UTC(W.y, W.m - 1, 1)).getUTCDay();
-    const days = new Date(Date.UTC(W.y, W.m, 0)).getUTCDate();
-    for (let i = 0; i < first; i++) grid.appendChild(el('span'));
-    for (let d = 1; d <= days; d++) {
-      const dow = (first + d - 1) % 7;
-      const s = el('span', dow === 0 ? 'sun' : dow === 6 ? 'sat' : '', String(d));
-      if (d === W.d) s.className = 'day-on';
-      grid.appendChild(s);
-    }
+    const DOW = ['SUNDAY', 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', 'SATURDAY'];
+    const bd = $('#bigDate').querySelectorAll('span');
+    bd[0].textContent = String(W.y); bd[1].textContent = pad(W.m); bd[2].textContent = pad(W.d);
+    const dw = new Date(Date.UTC(W.y, W.m - 1, W.d)).getUTCDay();
+    $('#bigDay').textContent = `${DOW[dw]} · ${W.h % 12 || 12}:${pad(W.min)} ${W.h < 12 ? 'AM' : 'PM'}`;
 
     const ddayText = $('#ddayText');
     function tick() {
