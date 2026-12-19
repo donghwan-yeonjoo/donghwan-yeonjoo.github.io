@@ -409,11 +409,6 @@
   buildAcc($('#accGroom'), '신랑측 계좌번호', C.accounts.groom);
   buildAcc($('#accBride'), '신부측 계좌번호', C.accounts.bride);
 
-  /* ---------- GUEST SNAP ---------- */
-  const snap = $('#snapBtn');
-  if (isSet(C.guestSnapUrl)) snap.href = C.guestSnapUrl;
-  else snap.addEventListener('click', e => { e.preventDefault(); toast('사진 업로드 링크가 아직 준비 중이에요'); });
-
   /* ---------- 방명록 (채팅) ---------- */
   (function guestbook() {
     const body = $('#chatBody');
@@ -498,23 +493,4 @@
     });
   })();
 
-  /* ---------- 공유 ---------- */
-  const shareUrl = location.origin + location.pathname;
-  $('#copyLink').onclick = () => copy(shareUrl, '청첩장 링크가 복사되었어요');
-  $('#kakaoShare').onclick = () => {
-    if (!C.kakaoJsKey || !window.Kakao) { toast('카카오 JavaScript 키를 먼저 설정해 주세요'); return; }
-    if (!Kakao.isInitialized()) Kakao.init(C.kakaoJsKey);
-    Kakao.Share.sendDefault({
-      objectType: 'feed',
-      content: {
-        title: `${C.groom.name} ♥ ${C.bride.name} 결혼합니다`,
-        description: `${C.dateText}\n${C.venue.name}`,
-        imageUrl: new URL('images/share.jpg', shareUrl).href,
-        imageWidth: 800,
-        imageHeight: 800,
-        link: { mobileWebUrl: shareUrl, webUrl: shareUrl }
-      },
-      buttons: [{ title: '청첩장 보기', link: { mobileWebUrl: shareUrl, webUrl: shareUrl } }]
-    });
-  };
 })();

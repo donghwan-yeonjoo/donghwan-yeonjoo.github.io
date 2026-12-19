@@ -80,20 +80,12 @@
           <span class="cp-name type" data-bind="groom.en"></span>
           <div class="ph"><img id="groomPhoto" alt="신랑 사진" /></div>
         </div>
-        <figcaption>
-          <strong>신랑 <span data-bind="groom.name"></span></strong>
-          <small data-bind="groom.intro"></small>
-        </figcaption>
       </figure>
       <figure class="cp cp-bride reveal" style="--d:.12s">
         <div class="cp-photo">
           <span class="cp-name type" data-bind="bride.en"></span>
           <div class="ph"><img id="bridePhoto" alt="신부 사진" /></div>
         </div>
-        <figcaption>
-          <strong>신부 <span data-bind="bride.name"></span></strong>
-          <small data-bind="bride.intro"></small>
-        </figcaption>
       </figure>
     </div>
   </section>
@@ -161,21 +153,9 @@
     <div class="acc reveal" id="accBride"></div>
   </section>
 
-  <!-- 10. GUEST SNAP -->
-  <section class="sec snap-sec">
-    <header class="sec-head reveal"><span class="mono">(07)</span><h2 class="en">GUEST SNAP</h2></header>
-    <div class="snap-frame reveal">
-      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-      <p class="mono snap-rec"><i></i>REC 2027.05.15</p>
-      <p>예식 당일 하객분들의 시선으로 담긴<br />저희의 순간을 함께 나눠 주세요.</p>
-      <small>앱 설치나 로그인 없이 바로 올릴 수 있어요</small>
-      <a class="btn btn-blue" id="snapBtn" target="_blank" rel="noopener">사진 올리기</a>
-    </div>
-  </section>
-
   <!-- 11. 방명록 -->
   <section class="sec guestbook-sec">
-    <header class="sec-head reveal"><span class="mono">(08)</span><h2 class="en">GUESTBOOK</h2></header>
+    <header class="sec-head reveal"><span class="mono">(07)</span><h2 class="en">GUESTBOOK</h2></header>
     <div class="chat reveal">
       <div class="chat-top">
         <span class="chat-title"><span data-bind="groom.first"></span> ♥ <span data-bind="bride.first"></span> 축하방</span>
@@ -192,25 +172,6 @@
     </div>
   </section>
 
-  <!-- 12. 마지막 -->
-  <section class="ending">
-    <div class="end-card reveal">
-      <p class="end-names en"><span data-bind="groom.en"></span> <em>&amp;</em> <span data-bind="bride.en"></span></p>
-      <p class="end-thanks">
-        저희의 새로운 시작을 축하해 주시는<br />
-        모든 분들께 진심으로 감사드립니다.<br />
-        좋은 날, 따뜻한 마음 오래 간직하며<br />
-        예쁘게 잘 살겠습니다.
-      </p>
-      <p class="end-date mono">MAY FIFTEENTH,<br />TWENTY TWENTY SEVEN</p>
-      <p class="end-venue mono" data-bind="venue.nameEn"></p>
-    </div>
-    <div class="end-btns reveal">
-      <button class="btn btn-kakao" id="kakaoShare">카카오톡으로 공유하기</button>
-      <button class="btn btn-line" id="copyLink">링크 복사하기</button>
-    </div>
-    <p class="copy mono">© <span data-bind="groom.en"></span> &amp; <span data-bind="bride.en"></span></p>
-  </section>
 </main>
 
 <!-- ============ 참석 의사 팝업 ============ -->
