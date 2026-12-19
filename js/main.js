@@ -265,40 +265,16 @@
   }
 
   var gallery = (function () {
-    const view = $('#slideView'), bar = $('#slideBar');
-    const imgs = C.gallery.map((src, i) => {
-      const im = el('img'); im.src = src; im.alt = `갤러리 ${i + 1}`;
-      if (i > 1) im.loading = 'lazy';
-      view.appendChild(im);
-      return im;
-    });
-    let cur = 0, timer, paused = false;
-    function show(i) {
-      imgs[cur].classList.remove('on');
-      cur = (i + imgs.length) % imgs.length;
-      imgs[cur].classList.add('on');
-      $('#slideNoL').textContent = $('#slideNoR').textContent = `(${pad(cur + 1, 3)})`;
-      bar.style.transition = 'none'; bar.style.width = '0';
-      bar.offsetWidth;
-      bar.style.transition = `width ${C.galleryInterval}ms linear`; bar.style.width = '100%';
-      clearTimeout(timer);
-      if (!paused) timer = setTimeout(() => show(cur + 1), C.galleryInterval);
-    }
-    view.addEventListener('click', () => lb.open(cur));
-    swipe(view, d => show(cur + d));
-
-    const th = $('#thumbs');
+    const grid = $('#edGrid');
     C.gallery.forEach((src, i) => {
-      const b = el('button');
-      const im = el('img'); im.src = src; im.alt = `갤러리 ${i + 1}`; im.loading = 'lazy';
-      b.append(im, el('span', null, pad(i + 1)));
+      const b = el('button', 'ed ed-' + (i % 7));
+      const im = el('img'); im.src = src; im.alt = `갤러리 ${i + 1}`;
+      if (i > 3) im.loading = 'lazy';
+      b.append(im, el('span', 'mono', `(${pad(i + 1, 3)})`));
       b.onclick = () => lb.open(i);
-      th.appendChild(b);
+      grid.appendChild(b);
     });
-    show(0);
-    return {
-      pause(p) { paused = p; clearTimeout(timer); if (!p) show(cur); }
-    };
+    return { pause() {} };
   })();
 
   /* ---------- 오시는 길 ---------- */
