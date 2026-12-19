@@ -195,6 +195,25 @@
     const dw = new Date(Date.UTC(W.y, W.m - 1, W.d)).getUTCDay();
     $('#bigDay').textContent = `${DOW[dw]} · ${W.h % 12 || 12}:${pad(W.min)} ${W.h < 12 ? 'AM' : 'PM'}`;
 
+    // 달력 조각: 예식일 주변 3일 × 3주만 보여 주고 예식일에 손으로 그린 듯한 동그라미
+    const frag = $('#calFrag');
+    if (frag) {
+      const DW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const c0 = Math.min(4, Math.max(0, dw - 1));
+      const g = el('div', 'cf-grid');
+      g.style.setProperty('--mx', ((dw - c0) * 33.3 + 16.7) + '%');
+      for (let c = c0; c < c0 + 3; c++) g.appendChild(el('span', 'cf-dow', DW[c]));
+      const base = new Date(Date.UTC(W.y, W.m - 1, W.d - dw)); // 예식 주의 일요일
+      for (let r = -1; r <= 1; r++) for (let c = c0; c < c0 + 3; c++) {
+        const d = new Date(base); d.setUTCDate(base.getUTCDate() + r * 7 + c);
+        const on = r === 0 && c === dw;
+        const cell = el('span', on ? 'cf-on' : '', String(d.getUTCDate()));
+        if (on) cell.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 100 80" preserveAspectRatio="none"><path d="M58 8C30 4 8 18 9 40c1 22 26 34 50 32 24-2 36-16 34-34C91 18 72 6 46 9 34 10 24 15 18 21"/></svg>');
+        g.appendChild(cell);
+      }
+      frag.appendChild(g);
+    }
+
     const ddayText = $('#ddayText');
     function tick() {
       const now = new Date();
