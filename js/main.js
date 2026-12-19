@@ -66,13 +66,11 @@
     return { y: +p.year, m: +p.month, d: +p.day, h: +p.hour % 24, min: +p.minute };
   };
   const W = kst(target);
-  $('#heroTime').textContent = `${W.h < 12 ? 'AM' : 'PM'} ${pad(W.h % 12 || 12)}:${pad(W.min)}`;
   const DOW = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
   const MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
   const wDow = new Date(Date.UTC(W.y, W.m - 1, W.d)).getUTCDay();
-  $('.hero-date').firstChild.textContent = `${W.y}. ${pad(W.m)}. ${pad(W.d)}. ${DOW[wDow]}`;
-  $('.hero-line').innerHTML = '';
-  $('.hero-line').append(el('span', null, MON[W.m - 1]), el('i'), el('span', null, String(W.y)));
+  const hd = $('#heroDate');
+  if (hd) hd.textContent = `${W.y}. ${pad(W.m)}. ${pad(W.d)}`;
 
   /* ---------- 스크롤 애니메이션 ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
