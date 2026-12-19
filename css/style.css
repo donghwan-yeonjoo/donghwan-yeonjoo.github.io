@@ -181,20 +181,21 @@ input, textarea { font: inherit; color: inherit; }
 
 /* ================= 6. 갤러리 ================= */
 .gallery-sec { padding-left: 0; padding-right: 0; }
-.ed-note { display: flex; justify-content: space-between; padding: 0 28px; margin: -6px 0 34px; font-size: 10px; letter-spacing: .14em; color: var(--muted); }
-.ed-grid { display: flex; flex-direction: column; align-items: center; gap: 46px; padding: 0 20px; }
-.ed { position: relative; display: block; cursor: zoom-in; width: 60%; }
-.ed img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #e6e1d8; transition: opacity .3s; }
+.ed-top { display: grid; grid-template-columns: 24% 1fr 1fr 1fr; padding: 0 22px 0 14px; margin: -4px 0 26px; font-size: 11px; letter-spacing: .12em; text-align: left; }
+.ed-top span:first-child { grid-column: 2; }
+.ed-top span:last-child { grid-column: 3 / span 2; }
+.ed-wrap { position: relative; padding: 0 22px 0 14px; }
+.ed-side { position: absolute; left: 14px; top: 0; bottom: 0; width: 24%; display: flex; justify-content: center; gap: 0; font-size: 10.5px; letter-spacing: .16em; pointer-events: none; }
+.ed-side span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.ed-side span:first-child { align-self: flex-end; margin-bottom: 18%; }
+.ed-side span:last-child { align-self: flex-start; margin-top: 30%; }
+.ed-grid { display: grid; grid-template-columns: 24% 1fr 1fr 1fr; gap: 7px; }
+.ed { display: block; cursor: zoom-in; }
+.ed img { width: 100%; aspect-ratio: 4/5; object-fit: cover; background: #e6e1d8; transition: opacity .3s; }
 .ed:hover img { opacity: .88; }
-.ed span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 9.5px; letter-spacing: .08em; color: var(--muted); }
-.ed span:first-of-type { right: calc(100% + 18px); }
-.ed span:last-of-type { left: calc(100% + 18px); }
-.ed-1, .ed-5 { width: 48%; }
-.ed-2 { width: 68%; }
-.ed-2 img, .ed-6 img { aspect-ratio: 4/3; }
-.ed-3 { width: 54%; }
-.ed-4 img { aspect-ratio: 4/5; }
-.ed-6 { width: 66%; }
+.ed-0 { grid-column: 3; } .ed-1 { grid-column: 4; }
+.ed-2 { grid-column: 2; } .ed-3 { grid-column: 3; } .ed-4 { grid-column: 4; }
+.ed-5 { grid-column: 2; } .ed-6 { grid-column: 4; }
 .ed-foot { text-align: center; font-size: 9.5px; letter-spacing: .2em; color: var(--muted); margin-top: 40px; }
 
 .lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(20,20,20,.96); display: flex; flex-direction: column; animation: fade .3s; }
