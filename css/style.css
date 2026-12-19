@@ -7,8 +7,8 @@
   --line: rgba(20, 20, 20, .14);
   --muted: rgba(20, 20, 20, .55);
   --kr: 'Hahmlet', 'Noto Serif KR', serif;
-  --en: 'Cormorant Garamond', 'Hahmlet', serif;
-  --mono: 'Cormorant Garamond', 'Hahmlet', serif;
+  --en: 'EB Garamond', 'Hahmlet', serif;
+  --mono: 'EB Garamond', 'Hahmlet', serif;
   --w: 440px;
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
@@ -122,7 +122,7 @@ input, textarea { font: inherit; color: inherit; }
 .parents b { font-weight: 700; }
 
 /* ================= 3. 신랑·신부 ================= */
-.type { font-family: var(--en); font-weight: 600; font-size-adjust: .5; }
+.type { font-family: var(--en); font-weight: 500; font-size-adjust: .5; }
 .couple-stack { display: flex; flex-direction: column; align-items: center; gap: 56px; }
 .cp { width: 100%; display: flex; flex-direction: column; align-items: center; }
 .cp-photo { position: relative; width: 52%; }
