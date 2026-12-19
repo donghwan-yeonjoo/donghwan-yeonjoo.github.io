@@ -335,6 +335,7 @@
     setTimeout(() => (dim.hidden = true), 400);
   }
   function scheduleRsvp() {
+    return; // 처음에 자동으로 띄우지 않음 (RSVP 섹션의 버튼으로만 열기)
     const hideUntil = +localStorage.getItem('rsvpHideUntil') || 0;
     if (localStorage.getItem('rsvpDone') || Date.now() < hideUntil) return;
     setTimeout(() => { if (!sheet.classList.contains('show') && $('#lightbox').hidden) openSheet(false); }, 2000);
