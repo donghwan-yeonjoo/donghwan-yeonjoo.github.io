@@ -6,9 +6,9 @@
   --pink: #EEE1E0;
   --line: rgba(20, 20, 20, .14);
   --muted: rgba(20, 20, 20, .55);
-  --kr: 'Gowun Batang', 'Noto Serif KR', serif;
-  --en: 'IBM Plex Sans', 'Gowun Batang', sans-serif;
-  --mono: 'IBM Plex Mono', 'Gowun Batang', monospace;
+  --kr: 'Hahmlet', 'Noto Serif KR', serif;
+  --en: 'Cormorant Garamond', 'Hahmlet', serif;
+  --mono: 'Cormorant Garamond', 'Hahmlet', serif;
   --w: 440px;
   --ease: cubic-bezier(.22, .61, .36, 1);
 }
@@ -16,6 +16,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   font-family: var(--kr);
+  font-variant-numeric: lining-nums;
   font-weight: 400;
   color: var(--ink);
   background: #F2E9D3;
@@ -30,8 +31,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 a { color: inherit; text-decoration: none; }
 input, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
-.en { font-family: var(--en); }
-.mono { font-family: var(--mono); }
+.en { font-family: var(--en); font-size-adjust: .5; }
+.mono { font-family: var(--mono); font-size-adjust: .5; font-weight: 500; }
 
 /* 종이 질감 */
 .paper, .wrap, .envelope-screen, .sheet {
@@ -121,14 +122,14 @@ input, textarea { font: inherit; color: inherit; }
 .parents b { font-weight: 700; }
 
 /* ================= 3. 신랑·신부 ================= */
-.type { font-family: 'Special Elite', 'Courier New', monospace; }
+.type { font-family: var(--en); font-weight: 600; font-size-adjust: .5; }
 .couple-stack { display: flex; flex-direction: column; align-items: center; gap: 56px; }
 .cp { width: 100%; display: flex; flex-direction: column; align-items: center; }
 .cp-photo { position: relative; width: 52%; }
 .cp .ph { overflow: hidden; background: #e6e1d8; }
 .cp img { width: 100%; aspect-ratio: 2/3; object-fit: cover; transition: transform 1.2s var(--ease); }
 .cp:hover img { transform: scale(1.03); }
-.cp-name { position: absolute; top: 18%; z-index: 2; font-size: 21px; letter-spacing: .08em; color: var(--ink); white-space: nowrap; pointer-events: none; }
+.cp-name { position: absolute; top: 18%; z-index: 2; font-size: 17px; letter-spacing: .04em; color: var(--ink); white-space: nowrap; pointer-events: none; }
 .cp-groom .cp-name { right: 76%; transform: translateX(0); margin-right: -0.2em; }
 .cp-bride .cp-name { left: 76%; top: 12%; }
 .cp figcaption { display: flex; flex-direction: column; align-items: center; margin-top: 14px; text-align: center; }
