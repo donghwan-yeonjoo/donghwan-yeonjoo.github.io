@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>참석 의사 관리</title>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: #E9E6DF; }
+    .admin { max-width: 960px; margin: 0 auto; min-height: 100vh; padding: 48px 20px 80px; }
+    .admin h1 { font-family: var(--en); font-weight: 300; letter-spacing: .3em; font-size: 20px; text-align: center; }
+    .admin .sub { text-align: center; font-size: 13px; color: var(--muted); margin-bottom: 36px; }
+    .login { max-width: 320px; margin: 80px auto 0; display: flex; flex-direction: column; gap: 10px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 26px; }
+    .stat { background: var(--paper); padding: 16px; border: 1px solid var(--line); }
+    .stat span { display: block; font-size: 12px; color: var(--muted); }
+    .stat b { font-family: var(--mono); font-size: 24px; font-weight: 500; }
+    .stat small { font-size: 12px; color: var(--muted); display: block; line-height: 1.5; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .bar .btn { height: 38px; padding: 0 16px; font-size: 13px; }
+    .bar select { height: 38px; border: 1px solid var(--line); background: var(--paper); padding: 0 10px; font: inherit; font-size: 13px; }
+    .tabs { display: flex; gap: 4px; margin-left: auto; }
+    .tabs button { padding: 8px 14px; font-size: 13px; border-bottom: 2px solid transparent; }
+    .tabs button.on { border-color: var(--ink); font-weight: 500; }
+    table { width: 100%; border-collapse: collapse; background: var(--paper); font-size: 13px; }
+    th, td { padding: 11px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { font-weight: 500; font-size: 12px; background: rgba(111,135,150,.12); white-space: nowrap; }
+    td.mono { font-size: 12px; white-space: nowrap; }
+    td.msg { max-width: 320px; white-space: pre-wrap; color: #333; }
+    .del { font-size: 12px; color: #B0574D; }
+    .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 10px; }
+    .tag.g { background: #DCE4EA; color: var(--blue); } .tag.b { background: var(--pink); color: #8a5b56; }
+    .no { color: #B0574D; }
+    .empty { text-align: center; padding: 40px; color: var(--muted); }
+    @media (max-width: 640px) {
+      thead { display: none; }
+      table, tbody, tr, td { display: block; width: 100%; }
+      tr { border-bottom: 1px solid var(--ink); padding: 8px 0; }
+      td { border: 0; padding: 4px 12px; }
+      td[data-l]::before { content: attr(data-l); display: inline-block; width: 64px; font-size: 11px; color: var(--muted); }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin paper">
+    <h1>ADMIN</h1>
+    <p class="sub">참석 의사 · 방명록 관리</p>
+
+    <form class="login" id="login">
+      <input class="f-input" type="password" id="pw" placeholder="관리자 비밀번호" autocomplete="current-password" required />
+      <button class="btn btn-ink">들어가기</button>
+    </form>
+
+    <div id="panel" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="bar">
+        <select id="fSide"><option value="">전체</option><option value="groom">신랑측</option><option value="bride">신부측</option></select>
+        <select id="fAttend"><option value="">참석/불참 전체</option><option value="y">참석</option><option value="n">불참</option></select>
+        <button class="btn btn-line" id="csv">엑셀(CSV) 받기</button>
+        <button class="btn btn-line" id="reload">새로고침</button>
+        <div class="tabs"><button class="on" data-tab="rsvp">참석 의사</button><button data-tab="gb">방명록</button></div>
+      </div>
+      <table id="table"></table>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

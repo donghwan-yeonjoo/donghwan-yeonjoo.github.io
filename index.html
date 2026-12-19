@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>손동환 ♥ 신연주 결혼합니다</title>
+  <meta name="description" content="2027년 5월 15일 토요일 오후 5시, 더베일리하우스 삼성점" />
+
+  <!-- 카톡·SNS 링크 미리보기 (넷리파이 주소 반영 완료) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="손동환 ♥ 신연주 결혼합니다" />
+  <meta property="og:description" content="2027년 5월 15일 토요일 오후 5시, 더베일리하우스 삼성점" />
+  <meta property="og:image" content="https://ssonnteach-gif.github.io/wedding/images/share.jpg" />
+  <meta property="og:url" content="https://ssonnteach-gif.github.io/wedding/" />
+  <meta name="theme-color" content="#F8F6F1" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============ 봉투 화면 (?to=이름) ============ -->
+<div id="envelope" class="envelope-screen" hidden>
+  <div class="env-stage">
+    <p class="env-hint en">YOU ARE INVITED</p>
+    <button class="env" id="envBtn" aria-label="초대장 열기">
+      <span class="env-back"></span>
+      <span class="env-card">
+        <span class="env-card-names en">DONGHWAN &amp; YEONJOO</span>
+        <span class="env-card-date mono">2027.05.15</span>
+      </span>
+      <span class="env-front"></span>
+      <span class="env-flap"></span>
+      <span class="env-to mono">TO. <b id="envName"></b></span>
+      <span class="env-seal"></span>
+    </button>
+    <p class="env-tap mono">tap to open</p>
+  </div>
+</div>
+
+<main class="wrap" id="wrap">
+
+  <!-- 1. 첫 화면 -->
+  <section class="hero">
+    <p class="hero-eyebrow en reveal">WHEN<br />GALAXIES MEET</p>
+    <figure class="hero-frame reveal">
+      <img id="mainPhoto" src="images/main.jpg" alt="메인 사진" />
+    </figure>
+    <div class="hero-line mono reveal"><span>MAY</span><i></i><span>2027</span></div>
+    <h1 class="hero-names reveal">
+      <span data-bind="groom.name">손동환</span>
+      <em class="heart">♥</em>
+      <span data-bind="bride.name">신연주</span>
+    </h1>
+    <p class="hero-date mono reveal">2027. 05. 15. SAT<br /><span id="heroTime">PM 05:00</span></p>
+    <p class="hero-venue reveal" data-bind="venue.name">더베일리하우스</p>
+    <div class="scroll-cue" aria-hidden="true"><span></span></div>
+  </section>
+
+  <!-- 2. 인사말 -->
+  <section class="sec greeting">
+    <span class="star reveal" aria-hidden="true">✦</span>
+    <h3 class="greeting-title reveal" id="greetingTitle"></h3>
+    <div class="greeting-text reveal" id="greetingText"></div>
+    <div class="greeting-closing reveal" id="greetingClosing"></div>
+    <div class="parents reveal">
+      <p><span id="gParents"></span><small>의 <span data-bind="groom.relation"></span></small> <b data-bind="groom.first"></b></p>
+      <p><span id="bParents"></span><small>의 <span data-bind="bride.relation"></span></small> <b data-bind="bride.first"></b></p>
+    </div>
+  </section>
+
+  <!-- 3. 신랑·신부 소개 -->
+  <section class="sec couple">
+    <header class="sec-head reveal"><span class="mono">(01)</span><h2 class="en">GROOM &amp; BRIDE</h2></header>
+    <div class="couple-grid">
+      <figure class="reveal">
+        <div class="ph"><img id="groomPhoto" alt="신랑 사진" /></div>
+        <figcaption>
+          <span class="mono">01 — GROOM</span>
+          <strong>신랑 <span data-bind="groom.name"></span></strong>
+          <small data-bind="groom.intro"></small>
+        </figcaption>
+      </figure>
+      <figure class="reveal" style="--d:.12s">
+        <div class="ph"><img id="bridePhoto" alt="신부 사진" /></div>
+        <figcaption>
+          <span class="mono">02 — BRIDE</span>
+          <strong>신부 <span data-bind="bride.name"></span></strong>
+          <small data-bind="bride.intro"></small>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. 폴라로이드 사진 덱 -->
+  <section class="sec deck-sec">
+    <header class="sec-head reveal"><span class="mono">(02)</span><h2 class="en">OUR MOMENTS</h2></header>
+    <p class="sec-sub reveal">사진을 좌우로 넘겨 보세요</p>
+    <div class="deck reveal" id="deck"></div>
+    <div class="deck-ctrl reveal">
+      <button class="arrow" id="deckPrev" aria-label="이전">←</button>
+      <span class="mono" id="deckCount">01 / 06</span>
+      <button class="arrow" id="deckNext" aria-label="다음">→</button>
+    </div>
+  </section>
+
+  <!-- 5. 달력 + D-day -->
+  <section class="sec calendar-sec">
+    <header class="sec-head reveal"><span class="mono">(03)</span><h2 class="en">SAVE THE DATE</h2></header>
+    <p class="cal-date-text reveal" id="dateText"></p>
+    <div class="calendar reveal">
+      <div class="cal-title mono"><span>2027</span><b>05</b><span>MAY</span></div>
+      <div class="cal-grid mono" id="calGrid"></div>
+    </div>
+    <div class="countdown mono reveal" id="countdown">
+      <div><b id="cdD">0</b><span>DAYS</span></div>
+      <div><b id="cdH">0</b><span>HOUR</span></div>
+      <div><b id="cdM">0</b><span>MIN</span></div>
+      <div><b id="cdS">0</b><span>SEC</span></div>
+    </div>
+    <p class="dday-text reveal" id="ddayText"></p>
+  </section>
+
+  <!-- 6. 갤러리 -->
+  <section class="sec gallery-sec">
+    <header class="sec-head reveal"><span class="mono">(04)</span><h2 class="en">GALLERY</h2></header>
+    <div class="slider reveal" id="slider">
+      <span class="slide-no mono" id="slideNoL">(001)</span>
+      <div class="slide-view" id="slideView"></div>
+      <span class="slide-no mono" id="slideNoR">(001)</span>
+    </div>
+    <div class="slide-bar reveal"><i id="slideBar"></i></div>
+    <div class="thumbs reveal" id="thumbs"></div>
+  </section>
+
+  <!-- 7. 오시는 길 -->
+  <section class="sec location">
+    <header class="sec-head reveal"><span class="mono">(05)</span><h2 class="en">LOCATION</h2></header>
+    <div class="venue-info reveal">
+      <p class="en venue-en" data-bind="venue.nameEn"></p>
+      <h3 data-bind="venue.name"></h3>
+      <p class="venue-hall" data-bind="venue.hall"></p>
+      <p class="venue-addr"><span data-bind="venue.address"></span>
+        <button class="chip" id="copyAddr">주소 복사</button></p>
+      <a class="venue-tel mono" id="venueTel"></a>
+    </div>
+    <div class="map reveal" id="map"><div class="map-ph"><span class="mono">KAKAO MAP</span><small>카카오 JavaScript 키를 넣으면 지도가 보여요</small></div></div>
+    <div class="nav-btns reveal">
+      <a id="navNaver" target="_blank" rel="noopener"><i class="dot naver"></i>네이버지도</a>
+      <a id="navKakao" target="_blank" rel="noopener"><i class="dot kakao"></i>카카오맵</a>
+      <a id="navTmap"><i class="dot tmap"></i>티맵</a>
+    </div>
+    <dl class="transport" id="transport"></dl>
+  </section>
+
+  <!-- 8. 참석 의사 -->
+  <section class="sec rsvp-sec">
+    <header class="sec-head reveal"><span class="mono">(06)</span><h2 class="en">R.S.V.P.</h2></header>
+    <p class="sec-sub reveal">축하의 마음으로 참석해 주시는 모든 분들을<br />정성껏 모실 수 있도록<br />참석 의사를 미리 알려 주시면 감사하겠습니다.</p>
+    <button class="btn btn-ink reveal" id="openRsvp">참석 의사 전달하기</button>
+  </section>
+
+  <!-- 9. 마음 전하실 곳 -->
+  <section class="sec account-sec">
+    <header class="sec-head reveal"><span class="mono">(07)</span><h2 class="en">WITH HEART</h2></header>
+    <p class="sec-sub reveal">참석이 어려우신 분들을 위해 기재했습니다.<br />너그러운 마음으로 양해 부탁드립니다.</p>
+    <div class="acc reveal" id="accGroom"></div>
+    <div class="acc reveal" id="accBride"></div>
+  </section>
+
+  <!-- 10. GUEST SNAP -->
+  <section class="sec snap-sec">
+    <header class="sec-head reveal"><span class="mono">(08)</span><h2 class="en">GUEST SNAP</h2></header>
+    <div class="snap-frame reveal">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <p class="mono snap-rec"><i></i>REC 2027.05.15</p>
+      <p>예식 당일 하객분들의 시선으로 담긴<br />저희의 순간을 함께 나눠 주세요.</p>
+      <small>앱 설치나 로그인 없이 바로 올릴 수 있어요</small>
+      <a class="btn btn-blue" id="snapBtn" target="_blank" rel="noopener">사진 올리기</a>
+    </div>
+  </section>
+
+  <!-- 11. 방명록 -->
+  <section class="sec guestbook-sec">
+    <header class="sec-head reveal"><span class="mono">(09)</span><h2 class="en">GUESTBOOK</h2></header>
+    <div class="chat reveal">
+      <div class="chat-top">
+        <span class="chat-title"><span data-bind="groom.first"></span> ♥ <span data-bind="bride.first"></span> 축하방</span>
+        <span class="mono chat-count" id="chatCount">0</span>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <p class="chat-day mono">2027년 5월 15일, 결혼합니다</p>
+      </div>
+      <form class="chat-input" id="chatForm" autocomplete="off">
+        <input id="chatName" maxlength="20" placeholder="이름" required />
+        <input id="chatMsg" maxlength="300" placeholder="축하 메시지를 남겨 주세요" required />
+        <button type="submit" aria-label="보내기">전송</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 12. 마지막 -->
+  <section class="ending">
+    <div class="end-card reveal">
+      <p class="end-names en"><span data-bind="groom.en"></span> <em>&amp;</em> <span data-bind="bride.en"></span></p>
+      <p class="end-thanks">
+        저희의 새로운 시작을 축하해 주시는<br />
+        모든 분들께 진심으로 감사드립니다.<br />
+        좋은 날, 따뜻한 마음 오래 간직하며<br />
+        예쁘게 잘 살겠습니다.
+      </p>
+      <p class="end-date mono">MAY FIFTEENTH,<br />TWENTY TWENTY SEVEN</p>
+      <p class="end-venue mono" data-bind="venue.nameEn"></p>
+    </div>
+    <div class="end-btns reveal">
+      <button class="btn btn-kakao" id="kakaoShare">카카오톡으로 공유하기</button>
+      <button class="btn btn-line" id="copyLink">링크 복사하기</button>
+    </div>
+    <p class="copy mono">© <span data-bind="groom.en"></span> &amp; <span data-bind="bride.en"></span></p>
+  </section>
+</main>
+
+<!-- ============ 참석 의사 팝업 ============ -->
+<div class="sheet-dim" id="rsvpDim" hidden></div>
+<div class="sheet" id="rsvpSheet" aria-hidden="true">
+  <div class="sheet-grip"></div>
+  <form id="rsvpForm" class="rsvp-form" autocomplete="off">
+    <p class="mono sheet-eyebrow">R.S.V.P.</p>
+    <h3>참석 의사 전달</h3>
+    <p class="sheet-desc">원활한 예식 준비를 위해 알려 주세요.</p>
+
+    <label class="f-label">어느 쪽 하객이신가요?</label>
+    <div class="seg">
+      <input type="radio" name="side" id="sideG" value="groom" checked /><label for="sideG">신랑측</label>
+      <input type="radio" name="side" id="sideB" value="bride" /><label for="sideB">신부측</label>
+    </div>
+
+    <label class="f-label" for="rName">성함</label>
+    <input class="f-input" id="rName" name="name" maxlength="30" placeholder="성함을 입력해 주세요" required />
+
+    <label class="f-label">참석 여부</label>
+    <div class="seg">
+      <input type="radio" name="attend" id="atY" value="yes" checked /><label for="atY">참석할게요</label>
+      <input type="radio" name="attend" id="atN" value="no" /><label for="atN">어려워요</label>
+    </div>
+
+    <div id="attendOnly">
+      <label class="f-label">참석 인원 <small>(본인 포함)</small></label>
+      <div class="stepper">
+        <button type="button" id="cntMinus" aria-label="빼기">−</button>
+        <output class="mono" id="cnt">1</output>
+        <button type="button" id="cntPlus" aria-label="더하기">+</button>
+      </div>
+
+      <label class="f-label">식사 여부</label>
+      <div class="seg seg3">
+        <input type="radio" name="meal" id="mY" value="yes" checked /><label for="mY">식사 예정</label>
+        <input type="radio" name="meal" id="mN" value="no" /><label for="mN">안 함</label>
+        <input type="radio" name="meal" id="mU" value="undecided" /><label for="mU">미정</label>
+      </div>
+    </div>
+
+    <label class="f-label" for="rMsg">남길 말 <small>(선택)</small></label>
+    <textarea class="f-input" id="rMsg" name="message" maxlength="500" rows="3" placeholder="신랑·신부에게 전하고 싶은 말"></textarea>
+
+    <button class="btn btn-ink btn-full" type="submit" id="rsvpSubmit">전달하기</button>
+  </form>
+  <div class="sheet-foot">
+    <button type="button" id="rsvpHideToday">오늘 하루 보지 않기</button>
+    <button type="button" id="rsvpClose">닫기</button>
+  </div>
+</div>
+
+<!-- ============ 사진 크게 보기 ============ -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" aria-label="닫기">✕</button>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt="" /></div>
+  <div class="lb-foot mono"><button id="lbPrev" aria-label="이전">←</button><span id="lbCount"></span><button id="lbNext" aria-label="다음">→</button></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
