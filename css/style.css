@@ -182,26 +182,19 @@ input, textarea { font: inherit; color: inherit; }
 /* ================= 6. 갤러리 ================= */
 .gallery-sec { padding-left: 0; padding-right: 0; }
 .ed-note { display: flex; justify-content: space-between; padding: 0 28px; margin: -6px 0 34px; font-size: 10px; letter-spacing: .14em; color: var(--muted); }
-.ed-grid { display: grid; grid-template-columns: repeat(6, 1fr); column-gap: 12px; row-gap: 34px; padding: 0 28px; align-items: start; }
-.ed { display: block; text-align: left; cursor: zoom-in; }
+.ed-grid { display: flex; flex-direction: column; align-items: center; gap: 46px; padding: 0 20px; }
+.ed { position: relative; display: block; cursor: zoom-in; width: 60%; }
 .ed img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: #e6e1d8; transition: opacity .3s; }
 .ed:hover img { opacity: .88; }
-.ed span { display: block; font-size: 9.5px; letter-spacing: .08em; color: var(--muted); margin-top: 7px; }
-.ed-0 { grid-column: 1 / span 4; }
-.ed-1 { grid-column: 5 / span 2; align-self: end; }
-.ed-1 span { text-align: right; }
-.ed-2 { grid-column: 2 / span 2; margin-top: 26px; }
-.ed-3 { grid-column: 4 / span 3; }
-.ed-3 img { aspect-ratio: 4/5; }
-.ed-3 span { text-align: right; }
-.ed-4 { grid-column: 1 / span 2; align-self: center; }
-.ed-5 { grid-column: 3 / span 4; }
-.ed-5 span { text-align: right; }
-.ed-6 { grid-column: 2 / span 4; margin-top: 14px; }
-.ed-6 img { aspect-ratio: 4/5; }
-.ed-6 span { text-align: center; }
-.ed:last-child.ed-0 { grid-column: 2 / span 4; }
-.ed:last-child.ed-0 span { text-align: center; }
+.ed span { position: absolute; top: 50%; transform: translateY(-50%); font-size: 9.5px; letter-spacing: .08em; color: var(--muted); }
+.ed span:first-of-type { right: calc(100% + 18px); }
+.ed span:last-of-type { left: calc(100% + 18px); }
+.ed-1, .ed-5 { width: 48%; }
+.ed-2 { width: 68%; }
+.ed-2 img, .ed-6 img { aspect-ratio: 4/3; }
+.ed-3 { width: 54%; }
+.ed-4 img { aspect-ratio: 4/5; }
+.ed-6 { width: 66%; }
 .ed-foot { text-align: center; font-size: 9.5px; letter-spacing: .2em; color: var(--muted); margin-top: 40px; }
 
 .lightbox { position: fixed; inset: 0; z-index: 90; background: rgba(20,20,20,.96); display: flex; flex-direction: column; animation: fade .3s; }

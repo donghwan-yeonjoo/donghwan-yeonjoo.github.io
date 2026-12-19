@@ -270,7 +270,7 @@
       const b = el('button', 'ed ed-' + (i % 7));
       const im = el('img'); im.src = src; im.alt = `갤러리 ${i + 1}`;
       if (i > 3) im.loading = 'lazy';
-      b.append(im, el('span', 'mono', `(${pad(i + 1, 3)})`));
+      b.append(im, el('span', 'mono', `(${pad(i + 1, 3)})`), el('span', 'mono', `(${pad(i + 1, 3)})`));
       b.onclick = () => lb.open(i);
       grid.appendChild(b);
     });
