@@ -117,5 +117,5 @@ window.WEDDING = {
   supabaseUrl: "",              // 예) https://abcdxyz.supabase.co
   supabaseKey: "",              // anon(공개) 키 또는 publishable 키
   // 카카오: developers.kakao.com → 내 애플리케이션 → 앱 키 → JavaScript 키
-  kakaoJsKey: ""
+  kakaoJsKey: "630365500290933d1f40f18ffcd98004"
 };
