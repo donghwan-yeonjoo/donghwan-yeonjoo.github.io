@@ -412,3 +412,6 @@ input, textarea { font: inherit; color: inherit; }
 /* 편지지 손글씨: 빈티지 활판 느낌 */
 .ienv-hand { font-family: 'IM Fell English', 'EB Garamond', serif; font-style: italic; font-size: calc(var(--W) * .15); line-height: 1.02; letter-spacing: 0; transform: rotate(-1deg); }
 .hero-r { font-size: 13px; }
+.ienv-card-in, .ienv-info { mix-blend-mode: multiply; }
+.ienv-hand { color: #262320; }
+.ienv-names, .ienv-info { color: #2c2a27; }
