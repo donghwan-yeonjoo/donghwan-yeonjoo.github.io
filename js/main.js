@@ -459,22 +459,18 @@
     const mine = new Set(JSON.parse(localStorage.getItem('gbMine') || '[]'));
     const fmt = iso => {
       const t = kst(new Date(iso));
-      return `${pad(t.m)}.${pad(t.d)} ${pad(t.h)}:${pad(t.min)}`;
+      return `${pad(t.m)}.${pad(t.d)}`;
     };
-    const hue = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 2;
+    const ink = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 3;
     function add(m, scroll) {
       if (shown.has(m.id)) return;
       const me = mine.has(m.id);
-      const w = el('div', 'msg' + (me ? ' me' : ''));
-      const av = el('div', 'av' + (hue(m.name) ? ' b' : ''), [...m.name][0] || '?');
-      const col = el('div');
-      const row = el('div', 'row');
-      row.append(el('div', 'bb', m.message), el('span', 'tm', fmt(m.created_at)));
-      col.append(el('div', 'nm', m.name), row);
-      w.append(av, col);
+      const w = el('p', 'gb-entry ink' + ink(m.name) + (me ? ' me' : ''));
+      w.append(el('span', 'gb-msg', m.message), el('span', 'gb-by', '— ' + m.name), el('span', 'gb-tm', fmt(m.created_at)));
       body.appendChild(w);
       shown.set(m.id, w);
       $('#chatCount').textContent = shown.size;
+      if (scroll) { w.classList.add('fresh'); }
       const near = body.scrollHeight - body.scrollTop - body.clientHeight < 160;
       if (scroll || near || me) body.scrollTop = body.scrollHeight;
     }
@@ -501,8 +497,9 @@
       // 미리보기용 예시 (Supabase 연결 전)
       const now = Date.now();
       [
-        { id: 'd1', name: '김하객', message: '결혼 진심으로 축하해! 🎉', created_at: new Date(now - 36e5 * 5).toISOString() },
-        { id: 'd2', name: '이친구', message: '두 사람 너무 잘 어울려요\n행복하게 잘 살아!', created_at: new Date(now - 36e5 * 2).toISOString() }
+        { id: 'd1', name: '김하객', message: '결혼 진심으로 축하해! 두 사람 앞날에 좋은 일만 가득하길', created_at: new Date(now - 36e5 * 30).toISOString() },
+        { id: 'd3', name: '박선배', message: '동환아 연주씨 정말 축하해요. 예쁘게 잘 살아!', created_at: new Date(now - 36e5 * 9).toISOString() },
+        { id: 'd2', name: '이친구', message: '두 사람 너무 잘 어울려요. 행복하게 잘 살아야 해 ♡', created_at: new Date(now - 36e5 * 2).toISOString() }
       ].forEach(m => add(m));
     }
 
