@@ -434,10 +434,8 @@ input, textarea { font: inherit; color: inherit; }
 @keyframes tw-caret { 50% { opacity: 0; } }
 
 /* 섹션 제목: 자간이 모이며 또렷해짐 */
-.sec-head h2 { transition: letter-spacing 1.8s cubic-bezier(.16,1,.3,1), opacity 1.4s ease, filter 1.4s ease; }
-.sec-head.reveal:not(.in) h2 { letter-spacing: .55em; opacity: 0; filter: blur(4px); }
-.sec-head .mono { transition: opacity 1s ease .5s; }
-.sec-head.reveal:not(.in) .mono { opacity: 0; }
+/* 섹션 제목은 움직임 없이 은은하게만 나타남 */
+.sec-head.reveal { transform: none; filter: none; transition: opacity 1.2s ease; }
 
 /* 표지 옆 글씨: 사진이 뜬 뒤 양옆에서 천천히 */
 .hero-stage .hero-l, .hero-stage .hero-r { transition: opacity 1.6s ease, transform 1.8s cubic-bezier(.16,1,.3,1); }
@@ -469,7 +467,7 @@ input, textarea { font: inherit; color: inherit; }
 .ed-rise.in img { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .sec-head.reveal:not(.in) h2, .hero-stage.reveal:not(.in) .hero-l, .hero-stage.reveal:not(.in) .hero-r { opacity: 1; transform: none; filter: none; letter-spacing: .3em; }
+  .hero-stage.reveal:not(.in) .hero-l, .hero-stage.reveal:not(.in) .hero-r { opacity: 1; transform: none; filter: none; }
   .greeting-closing p { background-size: 100% 100%; transition: none; }
   .sec + .sec::before { transform: none; }
 }
