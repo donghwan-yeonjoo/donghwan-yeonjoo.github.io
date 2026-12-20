@@ -344,12 +344,15 @@
         map.setZoomable(false);
         const marker = new kakao.maps.Marker({ position: pos, map });
         map.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
-        // 주소로 정확한 위치를 찾아 핀을 옮김
+        // 장소 이름으로 더베일리하우스 위치를 찾아 핀을 옮김 (못 찾으면 주소로)
+        const moveTo = (y, x) => { const p = new kakao.maps.LatLng(+y, +x); marker.setPosition(p); map.setCenter(p); };
         try {
-          new kakao.maps.services.Geocoder().addressSearch(v.address.replace(/\s*\(.*\)\s*$/, ''), (res, st) => {
-            if (st !== kakao.maps.services.Status.OK || !res[0]) return;
-            const p = new kakao.maps.LatLng(+res[0].y, +res[0].x);
-            marker.setPosition(p); map.setCenter(p);
+          new kakao.maps.services.Places().keywordSearch(v.name, (res, st) => {
+            const hit = st === kakao.maps.services.Status.OK && (res.find(r => /베일리/.test(r.place_name)) || null);
+            if (hit) return moveTo(hit.y, hit.x);
+            new kakao.maps.services.Geocoder().addressSearch(v.address.replace(/\s*\(.*\)\s*$/, ''), (r2, s2) => {
+              if (s2 === kakao.maps.services.Status.OK && r2[0]) moveTo(r2[0].y, r2[0].x);
+            });
           });
         } catch (e) {}
       });
