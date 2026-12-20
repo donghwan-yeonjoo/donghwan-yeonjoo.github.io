@@ -419,3 +419,6 @@ input, textarea { font: inherit; color: inherit; }
 .ienv::before { content: ''; position: absolute; left: 10%; right: 10%; bottom: 2%; height: 6%; background: radial-gradient(closest-side, rgba(40,35,25,.28), rgba(40,35,25,0)); filter: blur(4px); opacity: var(--envFade, 1); }
 /* 편지지 you're invited: 타자기 */
 .ienv-hand { font-family: 'Special Elite', 'Courier New', monospace; font-style: normal; font-size: calc(var(--W) * .105); line-height: 1.15; letter-spacing: .02em; transform: none; margin-top: 2%; }
+/* 초대 마지막 문단 강조 */
+.greeting-closing { color: var(--ink); -webkit-text-stroke: .35px currentColor; margin-top: 30px; }
+.greeting-closing::before { content: ''; display: block; width: 1px; height: 26px; margin: 0 auto 18px; background: var(--blue); opacity: .6; }
