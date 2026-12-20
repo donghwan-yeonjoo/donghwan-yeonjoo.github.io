@@ -461,22 +461,21 @@
       const t = kst(new Date(iso));
       return `${pad(t.m)}.${pad(t.d)}`;
     };
-    const ink = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0) % 3;
     function add(m, scroll) {
       if (shown.has(m.id)) return;
       const me = mine.has(m.id);
-      const w = el('p', 'gb-entry ink' + ink(m.name) + (me ? ' me' : ''));
-      w.append(el('span', 'gb-msg', m.message), el('span', 'gb-by', '— ' + m.name), el('span', 'gb-tm', fmt(m.created_at)));
+      const w = el('p', 'gb-entry' + (me ? ' me' : ''));
+      w.append(el('span', 'gb-msg', m.message), el('span', 'gb-by', '— ' + m.name));
       body.appendChild(w);
       shown.set(m.id, w);
-      $('#chatCount').textContent = shown.size;
+      { const c = $('#chatCount'); if (c) c.textContent = shown.size; }
       if (scroll) { w.classList.add('fresh'); }
       const near = body.scrollHeight - body.scrollTop - body.clientHeight < 160;
       if (scroll || near || me) body.scrollTop = body.scrollHeight;
     }
     function remove(id) {
       const w = shown.get(id);
-      if (w) { w.remove(); shown.delete(id); $('#chatCount').textContent = shown.size; }
+      if (w) { w.remove(); shown.delete(id); { const c = $('#chatCount'); if (c) c.textContent = shown.size; } }
     }
 
     $('#chatName').value = localStorage.getItem('gbName') || '';

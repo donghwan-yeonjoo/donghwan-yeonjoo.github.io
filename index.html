@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Special+Elite&family=Nanum+Pen+Script&family=IM+Fell+English:ital@1&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612200906" />
+  <link rel="stylesheet" href="css/style.css?v=202612200916" />
 </head>
 <body>
 
@@ -166,23 +166,22 @@
         </g>
         <path class="gb-core" d="M30 25.5 L31.3 28.7 L34.5 30 L31.3 31.3 L30 34.5 L28.7 31.3 L25.5 30 L28.7 28.7 Z" />
       </svg>
-      <div class="gb-label">
-        <span class="gb-label-t en">Guest Book</span>
-        <span class="gb-label-s"><span data-bind="groom.first"></span> &amp; <span data-bind="bride.first"></span> · <span class="gb-count" id="chatCount">0</span></span>
-      </div>
       <div class="gb-page">
+        <p class="gb-head"><span data-bind="groom.first"></span><span class="gb-amp">&amp;</span><span data-bind="bride.first"></span></p>
         <div class="gb-body" id="chatBody">
-          <p class="gb-day">2027. 5. 15 · 두 사람에게 한 줄 남겨 주세요</p>
+          <p class="gb-day">두 사람에게 따뜻한 한 줄을 남겨 주세요</p>
         </div>
-        <form class="gb-write" id="chatForm" autocomplete="off">
-          <input id="chatMsg" maxlength="300" placeholder="축하의 한마디를 적어 주세요" required />
-          <div class="gb-write-by">
-            <span class="gb-dash">—</span>
-            <input id="chatName" maxlength="20" placeholder="이름" required />
-            <button type="submit" aria-label="방명록 남기기">남기기</button>
-          </div>
-        </form>
       </div>
+      <form class="gb-write" id="chatForm" autocomplete="off">
+        <div class="gb-field gb-field-msg">
+          <svg class="gb-pen" viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-135 20 20)" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"><path d="M20 3 C 27.5 9, 29.5 17, 27 23.5 L 20 37 L 13 23.5 C 10.5 17, 12.5 9, 20 3 Z"/><path d="M20 23 V 37"/><circle cx="20" cy="20.6" r="1.7"/><path d="M14.2 12.5 Q 20 15.5 25.8 12.5"/></g></svg>
+          <input id="chatMsg" maxlength="300" placeholder="축하의 한마디를 적어 주세요" required />
+        </div>
+        <div class="gb-write-row">
+          <div class="gb-field gb-field-name"><input id="chatName" maxlength="20" placeholder="이름" required /></div>
+          <button type="submit" class="gb-send" aria-label="방명록 남기기"><span>남기기</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6 H22 M17 1 L22 6 L17 11" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+        </div>
+      </form>
     </div>
   </section>
 
@@ -250,7 +249,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
-<script src="js/config.js?v=202612200906"></script>
-<script src="js/main.js?v=202612200906"></script>
+<script src="js/config.js?v=202612200916"></script>
+<script src="js/main.js?v=202612200916"></script>
 </body>
 </html>
