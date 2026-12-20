@@ -75,16 +75,17 @@
   /* ---------- 스크롤 애니메이션 ---------- */
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-  const observeReveal = () => $$('.reveal:not(.in)').forEach(n => io.observe(n));
+  }), { threshold: 0, rootMargin: '0px 0px -22% 0px' });
+  const observeReveal = () => $$('.reveal:not(.in):not(.hero-wait)').forEach(n => io.observe(n));
 
   /* ---------- 봉투 인트로 (스크롤로 편지지 꺼내기) ---------- */
   const to = (new URLSearchParams(location.search).get('to') || '').trim().slice(0, 20);
   if (to) { const t = $('#ienvTo'); t.hidden = false; t.textContent = 'To. ' + to; }
   observeReveal();
   (function intro() {
+    let heroWait = $('.hero-wait');
     const sec = $('#intro'), card = $('#ienvCard'), cin = $('#ienvCardIn'), envEl = $('#ienv'), cue = $('#introCue');
-    if (!sec) return;
+    if (!sec) { if (heroWait) heroWait.classList.add('in'); return; }
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const ease = t => 1 - Math.pow(1 - t, 3);
     let base = null, ticking = false;
@@ -116,6 +117,7 @@
       sec.style.setProperty('--bgMix', String(clamp((p - 0.68) / 0.22)));
       cue.style.visibility = p > 0.06 ? 'hidden' : '';
       sec.classList.toggle('live', p < 0.9);
+      if (p > 0.66 && heroWait) { heroWait.classList.add('in'); heroWait.classList.remove('hero-wait'); heroWait = null; }
     }
     const onScroll = () => update();
     addEventListener('scroll', onScroll, { passive: true });
@@ -571,7 +573,7 @@
         setTimeout(step, 95 + Math.random() * 110 + (chs[i - 1].textContent === ' ' ? 120 : 0));
       };
       setTimeout(step, 450);
-    }, { threshold: 0.45 });
+    }, { threshold: 0, rootMargin: '0px 0px -38% 0px' });
 
     // 2) 큰 날짜: 숫자가 굴러 올라와 맞춰짐
     const bd = $('#bigDate');
@@ -592,11 +594,11 @@
         });
         sp.setAttribute('aria-label', digits);
       });
-      once([bd], n => n.classList.add('rolled'), { threshold: 0.6 });
+      once([bd], n => n.classList.add('rolled'), { threshold: 0, rootMargin: '0px 0px -30% 0px' });
     }
 
     // 3) 섹션 사이 세로선이 위에서 아래로 그어짐
-    once($$('.sec'), s => s.classList.add('seen'), { threshold: 0.05 });
+    once($$('.sec'), s => s.classList.add('seen'), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
 
     // 4) 갤러리 사진이 순서대로 떠오름
     $$('#edGrid .ed').forEach((b, i) => { b.classList.add('reveal', 'ed-rise'); b.style.setProperty('--d', ((i % 3) * 0.09 + (i < 5 ? i * 0.04 : 0)).toFixed(2) + 's'); });
