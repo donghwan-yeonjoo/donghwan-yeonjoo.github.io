@@ -12,7 +12,7 @@ window.WEDDING = {
     father: "손형래",
     mother: "조명옥",
     relation: "아들",            // 장남/차남/아들 등
-    photo: "images/groom.jpg",
+    photo: "images/groom.jpg?v=2",
     intro: "【신랑 한 줄 소개】"
   },
   bride: {
