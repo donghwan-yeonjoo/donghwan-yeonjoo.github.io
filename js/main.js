@@ -534,4 +534,73 @@
     });
   })();
 
+
+  /* ---------- 고급 애니메이션 ---------- */
+  (function fx() {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const once = (nodes, cb, opt) => {
+      const ob = new IntersectionObserver(es => es.forEach(e => {
+        if (e.isIntersecting) { ob.unobserve(e.target); cb(e.target); }
+      }), opt || { threshold: 0.35 });
+      nodes.forEach(n => n && ob.observe(n));
+    };
+
+    // 1) 신랑·신부 이름: 타자기로 한 글자씩
+    $$('.cp-name').forEach(n => {
+      const txt = n.textContent;
+      n.textContent = '';
+      n.classList.add('tw');
+      [...txt].forEach(ch => {
+        const s = el('span', 'tw-ch', ch);
+        s.style.setProperty('--r', (Math.random() * 3 - 1.5).toFixed(2) + 'deg');
+        s.style.setProperty('--y', (Math.random() * 1.2 - .6).toFixed(2) + 'px');
+        s.style.setProperty('--o', (0.82 + Math.random() * 0.18).toFixed(2));
+        n.appendChild(s);
+      });
+    });
+    once($$('.cp'), fig => {
+      const name = fig.querySelector('.cp-name'); if (!name) return;
+      const chs = [...name.querySelectorAll('.tw-ch')];
+      if (reduce) { chs.forEach(c => c.classList.add('on')); return; }
+      name.classList.add('typing');
+      let i = 0;
+      const step = () => {
+        if (i > 0) chs[i - 1].classList.remove('cur');
+        if (i >= chs.length) { setTimeout(() => name.classList.remove('typing'), 1400); return; }
+        chs[i].classList.add('on', 'cur'); i++;
+        setTimeout(step, 95 + Math.random() * 110 + (chs[i - 1].textContent === ' ' ? 120 : 0));
+      };
+      setTimeout(step, 450);
+    }, { threshold: 0.45 });
+
+    // 2) 큰 날짜: 숫자가 굴러 올라와 맞춰짐
+    const bd = $('#bigDate');
+    if (bd && !reduce) {
+      let k = 0;
+      bd.querySelectorAll('span').forEach(sp => {
+        const digits = sp.textContent; sp.textContent = ''; sp.classList.add('roll-num');
+        [...digits].forEach(dch => {
+          const d = +dch, w = el('span', 'roll'), strip = el('span', 'roll-in');
+          const turns = 1 + (k % 2);
+          let html = '';
+          for (let t = 0; t < turns; t++) for (let x = 0; x < 10; x++) html += `<b>${x}</b>`;
+          for (let x = 0; x <= d; x++) html += `<b>${x}</b>`;
+          strip.innerHTML = html;
+          strip.style.setProperty('--n', String(turns * 10 + d));
+          strip.style.transitionDelay = (0.08 * k) + 's';
+          w.setAttribute('aria-hidden', 'true'); w.appendChild(strip); sp.appendChild(w); k++;
+        });
+        sp.setAttribute('aria-label', digits);
+      });
+      once([bd], n => n.classList.add('rolled'), { threshold: 0.6 });
+    }
+
+    // 3) 섹션 사이 세로선이 위에서 아래로 그어짐
+    once($$('.sec'), s => s.classList.add('seen'), { threshold: 0.05 });
+
+    // 4) 갤러리 사진이 순서대로 떠오름
+    $$('#edGrid .ed').forEach((b, i) => { b.classList.add('reveal', 'ed-rise'); b.style.setProperty('--d', ((i % 3) * 0.09 + (i < 5 ? i * 0.04 : 0)).toFixed(2) + 's'); });
+    observeReveal();
+  })();
+
 })();
