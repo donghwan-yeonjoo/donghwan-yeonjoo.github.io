@@ -563,12 +563,12 @@
     once($$('.cp'), fig => {
       const name = fig.querySelector('.cp-name'); if (!name) return;
       const chs = [...name.querySelectorAll('.tw-ch')];
-      if (reduce) { chs.forEach(c => c.classList.add('on')); return; }
+      if (reduce) { chs.forEach(c => c.classList.add('on')); fig.classList.add('memo-on'); return; }
       name.classList.add('typing');
       let i = 0;
       const step = () => {
         if (i > 0) chs[i - 1].classList.remove('cur');
-        if (i >= chs.length) { setTimeout(() => name.classList.remove('typing'), 1400); return; }
+        if (i >= chs.length) { setTimeout(() => name.classList.remove('typing'), 1400); setTimeout(() => fig.classList.add('memo-on'), 500); return; }
         chs[i].classList.add('on', 'cur'); i++;
         setTimeout(step, 95 + Math.random() * 110 + (chs[i - 1].textContent === ' ' ? 120 : 0));
       };
