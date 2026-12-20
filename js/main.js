@@ -503,28 +503,43 @@
     }
 
     // 남기기 → 빛이 날아가 별 속으로 들어가는 효과
-    function flyToStar(from) {
+    async function flyToStar(from) {
       const star = $('#gbStar');
-      if (!star || !from || !from.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+      if (!star || !from || !from.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+      const st = star.getBoundingClientRect();
+      if (st.top < 40) {
+        scrollBy({ top: st.top - 90, behavior: 'smooth' });
+        await new Promise(r => setTimeout(r, 650));
+      }
       const a = from.getBoundingClientRect(), b = star.getBoundingClientRect();
       const x0 = a.left + a.width / 2, y0 = a.top + a.height / 2;
       const x1 = b.left + b.width / 2, y1 = b.top + b.height / 2;
-      const dots = [0, 1, 2, 3].map(i => { const d = el('div', 'gb-spark' + (i ? ' trail' : '')); d.style.zIndex = 9999 - i; document.body.appendChild(d); return d; });
-      const pts = [];
-      const cx = (x0 + x1) / 2 - 70, cy = Math.min(y0, y1) + (Math.abs(y1 - y0)) * .35;
-      for (let i = 0; i <= 24; i++) {
-        const t = i / 24, u = 1 - t;
-        const x = u * u * x0 + 2 * u * t * cx + t * t * x1;
-        const y = u * u * y0 + 2 * u * t * cy + t * t * y1;
-        const sc = t < .15 ? .4 + t * 6 : 1.3 - t * .9;
-        pts.push({ transform: `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${sc})`, opacity: t > .94 ? 0 : 1 });
+      const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy) || 1;
+      const nx = -dy / len, ny = dx / len;           // 진행 방향의 수직
+      const cx = (x0 + x1) / 2 - 80, cy = y0 + dy * .55;
+      const N = 90, pts = [];
+      for (let i = 0; i <= N; i++) {
+        const s0 = i / N;
+        // 머뭇거리듯 빨라졌다 느려지는 나비 속도
+        const t = Math.min(1, Math.max(0, s0 - Math.sin(s0 * Math.PI * 8) / (Math.PI * 8) * .55));
+        const u = 1 - t;
+        let x = u * u * x0 + 2 * u * t * cx + t * t * x1;
+        let y = u * u * y0 + 2 * u * t * cy + t * t * y1;
+        const env = Math.sin(Math.PI * t);
+        const wob = Math.sin(t * Math.PI * 5.5) * 26 * env;   // 좌우로 하늘하늘
+        const bob = Math.sin(t * Math.PI * 17) * 5 * env;     // 날갯짓 위아래
+        x += nx * wob; y += ny * wob + bob;
+        const flap = .55 + .45 * Math.abs(Math.cos(t * Math.PI * 17));
+        const sc = (t < .08 ? .3 + t * 9 : 1.05 - Math.max(0, t - .82) * 4);
+        pts.push({ transform: `translate(${x}px, ${y}px) translate(-50%, -50%) scale(${(sc * flap).toFixed(3)}, ${sc.toFixed(3)})`, opacity: t > .97 ? 0 : 1 });
       }
-      const anims = dots.map((d, i) => d.animate(pts, { duration: 1100, delay: i * 45, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'both' }));
-      return anims[0].finished.then(() => {
-        Promise.all(anims.map(a => a.finished)).then(() => dots.forEach(d => d.remove()));
-        star.classList.remove('glow'); void star.getBoundingClientRect(); star.classList.add('glow');
-        return new Promise(r => setTimeout(r, 380));
-      });
+      const dots = [0, 1, 2, 3, 4].map(i => { const d = el('div', 'gb-spark' + (i ? ' trail' : '')); d.style.zIndex = 9999 - i; document.body.appendChild(d); return d; });
+      const anims = dots.map((d, i) => d.animate(pts, { duration: 3200, delay: i * 110, easing: 'linear', fill: 'both' }));
+      await anims[0].finished;
+      Promise.all(anims.map(x => x.finished)).then(() => dots.forEach(d => d.remove()));
+      star.classList.remove('glow'); void star.getBoundingClientRect(); star.classList.add('glow');
+      await new Promise(r => setTimeout(r, 600));
     }
 
     $('#chatForm').addEventListener('submit', async e => {

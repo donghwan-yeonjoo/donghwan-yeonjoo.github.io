@@ -523,7 +523,7 @@ input, textarea { font: inherit; color: inherit; }
 .gb-amp { font-family: var(--en); font-style: italic; letter-spacing: 0; margin: 0 .55em 0 .15em; font-size: 14px; color: #9A8160; }
 .gb-body { height: calc(var(--L) * 9); overflow-y: auto; overscroll-behavior: contain; padding: 0 22px var(--L); background: repeating-linear-gradient(to bottom, transparent 0 calc(var(--L) - 1px), rgba(110,85,55,.26) calc(var(--L) - 1px) var(--L)); background-clip: content-box; background-attachment: local; scrollbar-width: none; -webkit-mask: linear-gradient(to bottom, transparent 0, #000 46px, #000 calc(100% - 58px), transparent 100%); mask: linear-gradient(to bottom, transparent 0, #000 46px, #000 calc(100% - 58px), transparent 100%); }
 .gb-body::-webkit-scrollbar { display: none; }
-.gb-body > * { margin: 0; line-height: var(--L); position: relative; top: 7px; }
+.gb-body > * { margin: 0; line-height: var(--L); position: relative; top: 5px; }
 .gb-day { font-family: 'KyoboHand', 'Gowun Dodum', sans-serif; font-size: 15px; color: rgba(110,85,55,.6); text-align: center; }
 .gb-entry { font-family: 'KyoboHand', 'Gowun Dodum', sans-serif; font-size: 18px; color: var(--ink); letter-spacing: .01em; word-break: keep-all; overflow-wrap: anywhere; }
 .gb-by { margin-left: 10px; font-size: 15px; color: #6B5440; white-space: nowrap; }
@@ -544,3 +544,28 @@ input, textarea { font: inherit; color: inherit; }
 .gb-send:disabled { opacity: .55; }
 .gb-star { top: -30px; right: 2px; }
 @media (prefers-reduced-motion: reduce) { .gb-entry.fresh { animation: none; } }
+
+/* ===== 방명록 v3: 밝은 구김 종이 + 펜글씨 + 반짝이는 은하 ===== */
+@font-face { font-family: 'KyoboPen'; src: url('../fonts/KyoboHandwriting2022khn.woff2') format('woff2'); font-display: swap; }
+.gb { --ink: #241A13; }
+.gb-page { background: #EEE6D6 url('../images/gb-paper.webp?v=3') center top / cover no-repeat; }
+.gb-page::before { background: #E6DCC8; }
+.gb-head { font-family: 'Gowun Dodum', sans-serif; font-size: 12.5px; letter-spacing: .14em; text-indent: 0; color: #6E5E4A; padding: 26px 0 15px; border-bottom: 3px double rgba(100,90,78,.35); }
+.gb-body { background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--L) - 1px), rgba(104,104,110,.4) calc(var(--L) - 1px) var(--L)); }
+.gb-entry, .gb-field input { font-family: 'KyoboPen', 'Gowun Dodum', sans-serif; }
+.gb-entry { font-size: 19px; letter-spacing: 0; }
+.gb-by { font-size: 16px; color: #5C4A3A; }
+.gb-field input { font-size: 19px; }
+/* 은하: 천천히 반짝반짝 */
+.gb-galaxy { animation: gbSpin 90s linear infinite, gbBreath 4.8s ease-in-out infinite; }
+@keyframes gbBreath { 0%,100% { opacity: .55; } 50% { opacity: .95; } }
+.gb-core { animation: gbCoreTw 3.6s ease-in-out infinite; }
+@keyframes gbCoreTw { 0%,100% { transform: scale(.85) rotate(0deg); fill: #B08A4E; } 50% { transform: scale(1.25) rotate(12deg); fill: #E2B567; } }
+.gb-star { animation: gbHaloTw 3.6s ease-in-out infinite; }
+@keyframes gbHaloTw { 0%,100% { filter: drop-shadow(0 0 0 rgba(255,205,120,0)); } 50% { filter: drop-shadow(0 0 5px rgba(240,195,110,.55)); } }
+.gb-dots circle { animation-duration: 4.4s; }
+.gb-star.glow { animation: gbHalo 1.6s ease-out; }
+.gb-star.glow .gb-core { animation: gbCore 1.6s ease-out; }
+.gb-spark { width: 13px; height: 13px; }
+.gb-spark.trail { width: 7px; height: 7px; filter: opacity(.35); }
+@media (prefers-reduced-motion: reduce) { .gb-core, .gb-star { animation: none; } }
