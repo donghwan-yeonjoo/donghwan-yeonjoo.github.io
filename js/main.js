@@ -101,7 +101,7 @@
       const p = clamp(-sec.getBoundingClientRect().top / total);
       const p1 = ease(clamp(p / 0.34));              // 편지지가 봉투에서 올라옴
       const p2 = ease(clamp((p - 0.3) / 0.42));      // 편지지가 커지며 화면을 채움
-      const lift = base.envH * 0.78 * p1;
+      const lift = base.envH * 1.0 * p1;
       const S = Math.max(base.vw / base.w, base.vh / base.h) * 1.4;
       const s = 1 + (S - 1) * p2;
       const dx = (base.vw / 2 - base.cx) * p2;
