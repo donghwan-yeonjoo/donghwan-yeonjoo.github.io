@@ -569,3 +569,7 @@ input, textarea { font: inherit; color: inherit; }
 .gb-spark { width: 13px; height: 13px; }
 .gb-spark.trail { width: 7px; height: 7px; filter: opacity(.35); }
 @media (prefers-reduced-motion: reduce) { .gb-core, .gb-star { animation: none; } }
+/* 내 글 지우기 */
+.gb-del { margin-left: 8px; padding: 0 2px; background: none; border: 0; font-family: 'Gowun Dodum', sans-serif; font-size: 11px; letter-spacing: .06em; color: rgba(110,90,65,.55); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(110,90,65,.3); cursor: pointer; vertical-align: 1px; }
+.gb-del.armed { color: #A0493A; text-decoration-color: rgba(160,73,58,.5); }
+.gb-entry.erasing { transition: opacity .6s ease, filter .6s ease; opacity: 0; filter: blur(3px); }

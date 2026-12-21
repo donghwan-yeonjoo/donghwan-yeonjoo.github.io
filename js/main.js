@@ -456,26 +456,76 @@
   (function guestbook() {
     const body = $('#chatBody');
     const shown = new Map();
-    const mine = new Set(JSON.parse(localStorage.getItem('gbMine') || '[]'));
+    // 내가 쓴 글: { id: 삭제용 비밀 토큰 } — 이 기기에만 저장돼요
+    const tokens = JSON.parse(localStorage.getItem('gbTok') || '{}');
+    const saveTokens = () => {
+      const keys = Object.keys(tokens);
+      keys.slice(0, Math.max(0, keys.length - 50)).forEach(k => delete tokens[k]);
+      localStorage.setItem('gbTok', JSON.stringify(tokens));
+    };
+    const newToken = () => (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join(''));
+    const sha256 = async t => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))), b => b.toString(16).padStart(2, '0')).join('');
     const fmt = iso => {
       const t = kst(new Date(iso));
       return `${pad(t.m)}.${pad(t.d)}`;
     };
     function add(m, scroll) {
       if (shown.has(m.id)) return;
-      const me = mine.has(m.id);
+      const me = String(m.id) in tokens;
       const w = el('p', 'gb-entry' + (me ? ' me' : ''));
       w.append(el('span', 'gb-msg', m.message), el('span', 'gb-by', '— ' + m.name));
+      if (me) {
+        const del = el('button', 'gb-del', '지우기');
+        del.type = 'button';
+        del.setAttribute('aria-label', '내가 남긴 글 지우기');
+        del.addEventListener('click', () => askDelete(m, del));
+        w.append(del);
+      }
       body.appendChild(w);
       shown.set(m.id, w);
       { const c = $('#chatCount'); if (c) c.textContent = shown.size; }
-      if (scroll) { w.classList.add('fresh'); }
+      if (scroll) { w.classList.add('fresh'); w.addEventListener('animationend', () => w.classList.remove('fresh'), { once: true }); }
       const near = body.scrollHeight - body.scrollTop - body.clientHeight < 160;
       if (scroll || near || me) body.scrollTop = body.scrollHeight;
     }
     function remove(id) {
       const w = shown.get(id);
       if (w) { w.remove(); shown.delete(id); { const c = $('#chatCount'); if (c) c.textContent = shown.size; } }
+    }
+
+    // 내 글 지우기: 한 번 누르면 확인, 한 번 더 누르면 삭제 → 내용을 입력칸에 돌려놓아 고쳐 쓸 수 있게
+    let armed = null;
+    async function askDelete(m, btn) {
+      if (armed !== btn) {
+        if (armed) { armed.textContent = '지우기'; armed.classList.remove('armed'); }
+        armed = btn; btn.textContent = '정말 지울까요?'; btn.classList.add('armed');
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => { if (armed === btn) { btn.textContent = '지우기'; btn.classList.remove('armed'); armed = null; } }, 3500);
+        return;
+      }
+      armed = null; clearTimeout(btn._t);
+      btn.disabled = true;
+      try {
+        if (sb) {
+          const { data, error } = await sb.rpc('guestbook_delete_own', { p_id: m.id, p_token: tokens[String(m.id)] });
+          if (error) throw error;
+          if (data === false) throw new Error('not owner');
+        }
+        delete tokens[String(m.id)]; saveTokens();
+        const w = shown.get(m.id);
+        if (w) {
+          w.classList.add('erasing');
+          await new Promise(r => setTimeout(r, 600));
+        }
+        remove(m.id);
+        $('#chatMsg').value = m.message;
+        $('#chatName').value = m.name;
+        toast('지웠어요. 고쳐서 다시 남겨 주세요');
+      } catch (err) {
+        console.error(err);
+        btn.disabled = false; btn.textContent = '지우기'; btn.classList.remove('armed');
+        toast('지우지 못했어요');
+      }
     }
 
     $('#chatName').value = localStorage.getItem('gbName') || '';
@@ -551,18 +601,19 @@
       btn.disabled = true;
       try {
         let row;
+        const token = newToken();
         if (sb) {
-          const { data, error } = await sb.from('guestbook').insert({ name, message }).select('id,name,message,created_at').single();
+          const delete_hash = await sha256(token);
+          const { data, error } = await sb.from('guestbook').insert({ name, message, delete_hash }).select('id,name,message,created_at').single();
           if (error) throw error;
           row = data;
         } else {
           row = { id: 'l' + Date.now(), name, message, created_at: new Date().toISOString() };
           toast('미리보기 모드라 저장되지 않아요');
         }
+        tokens[String(row.id)] = token; saveTokens();
         $('#chatMsg').value = '';
         await flyToStar(btn);
-        mine.add(row.id);
-        localStorage.setItem('gbMine', JSON.stringify([...mine].slice(-50)));
         add(row, true);
         $('#chatMsg').value = '';
       } catch (err) {
