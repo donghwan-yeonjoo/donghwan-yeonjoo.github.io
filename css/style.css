@@ -548,7 +548,7 @@ input, textarea { font: inherit; color: inherit; }
 /* ===== 방명록 v3: 밝은 구김 종이 + 펜글씨 + 반짝이는 은하 ===== */
 @font-face { font-family: 'KyoboPen'; src: url('../fonts/KyoboHandwriting2022khn.woff2') format('woff2'); font-display: swap; }
 .gb { --ink: #241A13; }
-.gb-page { background: #EEE6D6 url('../images/gb-paper.webp?v=3') center top / cover no-repeat; }
+.gb-page { background: #FCF5E8 url('../images/gb-paper.webp?v=5') center top / cover no-repeat; }
 .gb-page::before { background: #E6DCC8; }
 .gb-head { font-family: 'Gowun Dodum', sans-serif; font-size: 12.5px; letter-spacing: .14em; text-indent: 0; color: #6E5E4A; padding: 26px 0 15px; border-bottom: 3px double rgba(100,90,78,.35); }
 .gb-body { background-image: repeating-linear-gradient(to bottom, transparent 0 calc(var(--L) - 1px), rgba(104,104,110,.4) calc(var(--L) - 1px) var(--L)); }
