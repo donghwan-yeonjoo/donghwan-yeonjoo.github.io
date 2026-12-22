@@ -573,3 +573,30 @@ input, textarea { font: inherit; color: inherit; }
 .gb-del { margin-left: 8px; padding: 0 2px; background: none; border: 0; font-family: 'Gowun Dodum', sans-serif; font-size: 11px; letter-spacing: .06em; color: rgba(110,90,65,.55); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(110,90,65,.3); cursor: pointer; vertical-align: 1px; }
 .gb-del.armed { color: #A0493A; text-decoration-color: rgba(160,73,58,.5); }
 .gb-entry.erasing { transition: opacity .6s ease, filter .6s ease; opacity: 0; filter: blur(3px); }
+
+/* ===== 인사말: 손글씨 + 별 ===== */
+.greeting { position: relative; }
+.greeting-title { -webkit-text-stroke: 0; margin-bottom: 26px; line-height: 0; }
+.hw-invite { display: inline-block; height: 34px; width: auto; }
+.parents b.hw-name { -webkit-text-stroke: 0; display: inline-block; vertical-align: middle; margin-left: 6px; line-height: 0; }
+.parents b.hw-name img { height: 30px; width: auto; display: block; }
+.parents p { display: flex; align-items: center; justify-content: center; }
+/* 픽셀 별 (네 귀퉁이) */
+.px-star { position: absolute; width: 15px; height: 15px; pointer-events: none;
+  background:
+    linear-gradient(#1E1915, #1E1915) 5px 0 / 5px 5px no-repeat,
+    linear-gradient(#1E1915, #1E1915) 0 5px / 5px 5px no-repeat,
+    linear-gradient(#1E1915, #1E1915) 10px 5px / 5px 5px no-repeat,
+    linear-gradient(#1E1915, #1E1915) 5px 10px / 5px 5px no-repeat;
+  animation: pxTwinkle 3.8s steps(1) infinite; }
+.px-star.tl { left: 22px; top: 26px; }
+.px-star.tr { right: 22px; top: 26px; animation-delay: 1.3s; }
+.px-star.bl { left: 22px; bottom: 26px; animation-delay: 2.1s; }
+.px-star.br { right: 22px; bottom: 26px; animation-delay: .6s; }
+@keyframes pxTwinkle { 0%, 82%, 100% { opacity: 1; } 86% { opacity: .25; } 92% { opacity: .8; } }
+/* '당신을' 뒤 노란 별빛 */
+.greeting-closing { position: relative; z-index: 0; }
+.you-star { position: relative; }
+.you-burst { position: absolute; z-index: -1; left: -44px; top: 50%; width: 96px; height: 96px; margin-top: -48px; fill: #F6E08F; opacity: .9; filter: blur(.3px); pointer-events: none; transform-origin: 50% 50%; animation: youTw 4.5s ease-in-out infinite; }
+@keyframes youTw { 0%, 100% { transform: scale(.92) rotate(0deg); opacity: .7; } 50% { transform: scale(1.06) rotate(6deg); opacity: .95; } }
+@media (prefers-reduced-motion: reduce) { .px-star, .you-burst { animation: none; } }

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Special+Elite&family=Nanum+Pen+Script&family=IM+Fell+English:ital@1&family=EB+Garamond:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=202612210744" />
+  <link rel="stylesheet" href="css/style.css?v=202612220236" />
 </head>
 <body>
 
@@ -60,13 +60,14 @@
 
   <!-- 2. 인사말 -->
   <section class="sec greeting">
+    <i class="px-star tl" aria-hidden="true"></i><i class="px-star tr" aria-hidden="true"></i><i class="px-star bl" aria-hidden="true"></i><i class="px-star br" aria-hidden="true"></i>
     <span class="star reveal" aria-hidden="true">✦</span>
-    <h3 class="greeting-title reveal" id="greetingTitle"></h3>
+    <h3 class="greeting-title reveal" id="greetingTitle"><img class="hw-invite" src="images/hw-invite.webp?v=1" alt="초대합니다" width="482" height="129" /></h3>
     <div class="greeting-text reveal" id="greetingText"></div>
     <div class="greeting-closing reveal" id="greetingClosing"></div>
     <div class="parents reveal">
-      <p><span id="gParents"></span><small>의 <span data-bind="groom.relation"></span></small> <b data-bind="groom.first"></b></p>
-      <p><span id="bParents"></span><small>의 <span data-bind="bride.relation"></span></small> <b data-bind="bride.first"></b></p>
+      <p><span id="gParents"></span><small>의 <span data-bind="groom.relation"></span></small> <b class="hw-name"><img src="images/hw-groom.webp?v=1" alt="동환" width="366" height="214" /></b></p>
+      <p><span id="bParents"></span><small>의 <span data-bind="bride.relation"></span></small> <b class="hw-name"><img src="images/hw-bride.webp?v=1" alt="연주" width="300" height="207" /></b></p>
     </div>
   </section>
 
@@ -248,7 +249,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js" crossorigin="anonymous"></script>
-<script src="js/config.js?v=202612210744"></script>
-<script src="js/main.js?v=202612210744"></script>
+<script src="js/config.js?v=202612220236"></script>
+<script src="js/main.js?v=202612220236"></script>
 </body>
 </html>

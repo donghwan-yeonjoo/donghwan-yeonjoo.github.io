@@ -52,8 +52,19 @@
   $('#bParents').textContent = `${C.bride.father} · ${C.bride.mother}`;
   const gt = $('#greetingText');
   C.greeting.forEach(line => gt.appendChild(el('p', null, line || '\u00a0')));
-  $('#greetingTitle').textContent = C.greetingTitle || '';
-  (C.greetingClosing || []).forEach(line => $('#greetingClosing').appendChild(el('p', null, line)));
+  if (!$('#greetingTitle img')) $('#greetingTitle').textContent = C.greetingTitle || '';
+  (C.greetingClosing || []).forEach(line => {
+    const p = el('p');
+    const k = line.indexOf('당신을');
+    if (k < 0) p.textContent = line;
+    else {
+      // '당신을' 뒤에 은은한 노란 별빛
+      const w = el('span', 'you-star', '당신을');
+      w.insertAdjacentHTML('afterbegin', '<svg class="you-burst" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 L56 44 L100 50 L56 56 L50 100 L44 56 L0 50 L44 44 Z"/><path d="M50 50 L80 20 L55 50 L80 80 L50 50 L20 80 L45 50 L20 20 Z"/><path d="M50 50 L80 20 L50 45 L20 20 Z M50 50 L80 80 L50 55 L20 80 Z"/><circle cx="50" cy="50" r="9"/></svg>');
+      p.append(line.slice(0, k), w, line.slice(k + 3));
+    }
+    $('#greetingClosing').appendChild(p);
+  });
   $('#dateText').textContent = C.dateText;
 
   // 예식 날짜(한국 시간 기준)
