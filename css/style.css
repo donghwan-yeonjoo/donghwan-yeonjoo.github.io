@@ -579,8 +579,11 @@ input, textarea { font: inherit; color: inherit; }
 .greeting-title { -webkit-text-stroke: 0; margin-bottom: 26px; line-height: 0; }
 .hw-invite { display: inline-block; height: 34px; width: auto; }
 .parents b.hw-name { -webkit-text-stroke: 0; display: inline-block; vertical-align: middle; margin-left: 6px; line-height: 0; }
-.parents b.hw-name img { width: 50px; height: auto; display: block; }
-.parents p { display: flex; align-items: center; justify-content: center; }
+.parents b.hw-name img { height: 30px; width: auto; display: block; }
+.parents { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.parents p { display: flex; align-items: center; }
+.parents b.hw-name { width: 52px; margin-left: 8px; }
+.parents b.hw-split { display: flex; justify-content: space-between; }
 /* 픽셀 별 (네 귀퉁이) */
 .px-star { position: absolute; width: 15px; height: 15px; pointer-events: none;
   background:
